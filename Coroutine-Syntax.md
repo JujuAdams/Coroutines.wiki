@@ -283,7 +283,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself. `ELSE` and `ELSE_IF` are also supported.
+Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself, with the exception of `ASYNC_COMPLETE`. `ELSE` and `ELSE_IF` are also supported.
 
 **Please note** that `ELSE IF` is incorrect syntax and will lead to compile errors, please ensure you use `ELSE_IF`.
 
