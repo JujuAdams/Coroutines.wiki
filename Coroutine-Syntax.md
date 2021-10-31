@@ -197,7 +197,7 @@ CO_END
 
 ### `... ELSE <function> END_IF`
 
-### `... ELSE_IF <condition> THEN ...`
+### `... ELSE_IF <condition> THEN <function> ...`
 
 &nbsp;
 
