@@ -1,58 +1,111 @@
 The following are valid command macros used to define coroutines. Please remember that the code that goes in between each coroutine command macro is in separate GML functions. These functions are executed in the same scope (the coroutine root struct) but otherwise they cannot share local variables ("var" variables) due to being in separate functions.
 
+&nbsp;
 
-CO_BEGIN:
-    Starts a coroutine definition. It must always be matched by a CO_END command.
-    CO_BEGIN returns a "coroutine root" struct. You should keep a reference to this
-    struct to access the coroutine at a later point in your code.
+### `CO_BEGIN` and `CO_END`
 
+```GML
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("This is an example coroutine.");
+CO_END
+```
 
-CO_END:
-    Ends the definition of a coroutine. It must be called to finish defining the coroutine.
+`CO_BEGIN` and `CO_END` are required to bracket all coroutine code. Coroutine commands must be placed within these two commands to be valid (and you will likely experience fatal compile errors otherwise). `CO_BEGIN` returns a coroutine root struct for the created coroutine instance. If you'd like to read values from the coroutine or control its execution using [methods](Coroutine-Methods) then you will need to keep a reference to the coroutine root struct.
 
+Creating a coroutine will automatically add it to a global list of coroutines to be executed every frame. Once the coroutine has [completed](Coroutine-Methods#getcomplete) it will be removed from global execution and will be available for memory collection. Of course, if you're maintaining a reference to the coroutine beyond its completion then it will not be garbage collected until the reference you hold has also been discarded.
 
-CO_ON_COMPLETE:
-    Adds code to the coroutine to be executed once the coroutine is marked as "complete".
-    CO_ON_COMPLETE must be basic, standard GML and cannot include any of the macro commands
-    that are listed here (it's "just a function"). CO_ON_COMPLETE code is executed in the
-    scope of the coroutine, as all other coroutine code is.
-    
-    Note that a coroutine is marked as complete in the following situations:
-        1. When the coroutine runs out of code to execute
-        2. When a RETURN command is executed
-        3. When the .Cancel() method is called on the coroutine root struct
-    
-    CO_ON_COMPLETE code will execute in all of these situations
+&nbsp;
 
+### `CO_ON_COMPLETE`
 
-THEN:
-    Acts as a way to separate different coroutine operations. THEN is required syntax in a
-    handful of situations, but it is also useful to break up long sections of code that are
-    expensive to execute and are causing the coroutine to take longer per frame to execute
-    than expected.
+```
+coroutineRootStruct = CO_BEGIN
+    list = ds_list_create();
+CO_ON_COMPLETE
+    //Clean up the list to avoid a memory leak
+    ds_list_destroy(list);
+CO_END
+```
 
+`CO_ON_COMPLETE` adds additional, final code to be executed by the coroutine when it [completes](Coroutine-Methods#getcomplete). `CO_ON_COMPLETE` will also be executed when the [`.Restart()`](Coroutine-Methods) method is called.
 
-YIELD:
-    Instructs the coroutine to immediately cease execution of the coroutine and return a
-    value. Unlike PAUSE or RETURN, execution will resume in the next frame without any
-    other action required. The value returned can be read from the coroutine using the
-    .Get() method.
-    
-    YIELD syntax must look like this:
-    
-        YIELD <expression> THEN
-        //Further operations
+**Please note that the contents of `CO_ON_COMPLETE` code must be simple GML.** This means you cannot use coroutine commands within the code block.
 
+&nbsp;
 
-PAUSE:
-    Instructs the coroutine to immediately pause execution and return a value. Unlike RETURN,
-    the execution of the coroutine may be resumed using the .Resume() method. The value
-    returned can be read from the coroutine using the .Get() method.
-    
-    PAUSE syntax must look like this:
-    
-        PAUSE <expression> THEN
-        //Further operations
+### `THEN`
+
+```
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("This will");
+    THEN
+    show_debug_message("be displayed");
+    THEN
+    show_debug_message("in the");
+    THEN
+    show_debug_message("same frame");
+CO_END
+```
+
+```
+coroutineRootStruct = CO_BEGIN
+    REPEAT 5 THEN
+        show_debug_message("Five messages!");
+    END
+CO_END
+```
+
+`THEN` by itself has no particular meaning and if used without context will simply append code blocks onto the end of the preceding code block. However, `THEN` is required syntax in multiple places and should be used as directed for those commands.
+
+&nbsp;
+
+### `YIELD <expression> THEN`
+
+```
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("This will");
+    YIELD THEN
+    show_debug_message("be displayed");
+    YIELD THEN
+    show_debug_message("over several");
+    YIELD THEN
+    show_debug_message("different frames");
+CO_END
+```
+
+```
+coroutineRootStruct = CO_BEGIN
+    i = 1;
+    REPEAT 5 THEN
+        YIELD i THEN //Yield the values 1, 2, 4, 8, 16 over 5 frames
+        i *= 2
+    END
+CO_END
+```
+
+`YIELD` instructs the coroutine to temporarily stop execution of the coroutine and return a value. Unlike `PAUSE...THEN` or `RETURN`, execution will resume in the next frame without any other action required. The value emitted by `YIELD` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified between `YIELD` and `THEN` then `undefined` will be returned by `.Get()`.
+
+**Please note that a `YIELD` command must be followed by a `THEN` command.** If you forget a `THEN` command then code will mysteriously fail to run and will appear to be "skipped over".
+
+&nbsp;
+
+### `PAUSE <expression> THEN`
+
+```
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("Look left");
+    PAUSE "left" THEN
+    show_debug_message("Look right");
+    PAUSE "right" THEN
+    show_debug_message("Look left again");
+    PAUSE "left" THEN
+    show_debug_message("Then cross the road");
+CO_END
+```
+
+`PAUSE` instructs the coroutine to immediately pause execution and return a value. This behaves similarly to `YIELD` but, unlike `YIELD`, a paused coroutine will **not** resume execution on the next frame. You will instead need to call the [`.Resume()`](Coroutine-Methods) method to resume execution of a paused coroutine. The value emitted by `PAUSE` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified between `PAUSE` and `THEN` then `undefined` will be returned by `.Get()`.
+
+**Please note that a `PAUSE` command must be followed by a `THEN` command.** If you forget a `THEN` command then code will mysteriously fail to run and will appear to be "skipped over".
 
 
 RETURN:
