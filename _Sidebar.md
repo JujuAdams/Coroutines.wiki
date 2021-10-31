@@ -4,6 +4,8 @@
 
 [[How do we extend GML?]]
 
+------
+
 [[Coroutine Syntax]]
 
 [[Coroutine Methods]]
