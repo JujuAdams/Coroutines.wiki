@@ -67,7 +67,9 @@ function Example()
 {
     var _generatorfunction = function()
     {
-        //Add some code for execution to the coroutine
+        //Add some code for execution to a global coroutine root struct (global.__coroutineNext)
+        //A global empty coroutine root struct is created on boot and is always available
+        //We generate a new struct at the end of this generator function for use in the next coroutine
         __CoroutineFunction(function()
         {
             show_debug_message("What an incredible function.");
