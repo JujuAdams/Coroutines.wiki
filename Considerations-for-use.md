@@ -6,7 +6,7 @@ As with any library, there are some nuances to bear in mind. Coroutines, due to 
 
 ### Use `oCoroutineManager`
 
-`oCoroutineManager` is a persistent object that you can find in the Coroutines folder when importing the library. Drag an instance of this object into the first room in your game and it'll take care of calling `CoroutineEventHook()` for you without you lifting a fingers. However, be careful when you're using instance deactivation! If `oCoroutineManager` is deactivated then coroutines will fail to execute properly.
+`oCoroutineManager` is a persistent object that you can find in the Coroutines folder when importing the library. Drag an instance of this object into the first room in your game and it'll take care of calling `CoroutineEventHook()` for you without you lifting a finger. However, be careful when you're using instance deactivation! If `oCoroutineManager` is deactivated then coroutines will fail to execute properly.
 
 ### Keep an eye on syntax for two-parts commands
 
