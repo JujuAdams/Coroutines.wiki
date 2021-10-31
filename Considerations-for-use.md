@@ -12,6 +12,6 @@ As with any library, there are some nuances to bear in mind. Coroutines, due to 
 
 ## Don't
 
-### Have two coroutines setting the same variable
+### Have two coroutines setting the same variable at the same time
 
 It's really easy to end up with two coroutines arguing over what the "correct" value for a variable is if both coroutines are liable to try to set a variable at the same time. This can end up in a deadlock situation where coroutines never finish execution because neither coroutine can bring a variable to where it needs to be to get the coroutine to complete.
