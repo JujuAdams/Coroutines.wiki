@@ -12,14 +12,12 @@ The following are valid command macros used to define coroutines. Please remembe
 - [`WHILE <condition> THEN <function> END`](Coroutine-Syntax#while-condition-then-function-end)
 - [`FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`](Coroutine-Syntax#foreach-iteratorvariable-in-iterabledata-then-function-end)
 - [`BREAK`](Coroutine-Syntax#break)
-- [`IF`, `ELSE`, `ELSE_IF`, and `END_IF`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#if-condition-then-function-end_if-and-else-and-else_if)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`IF`, `ELSE`, `ELSE_IF`, and `END_IF`](Coroutine-Syntax#if-condition-then-function-end_if-and-else-and-else_if)
+- [`ASYNC_AWAIT_* <function> THEN`](Coroutine-Syntax#async_await_-function-then)
+- [`ASYNC_COMPLETE`](Coroutine-Syntax#async_complete)
+- [`ASYNC_AWAIT_* <function> TIMEOUT <duration> THEN`](Coroutine-Syntax#async_await_-function-timeout-duration-then)
+- [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
+- [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
 
 &nbsp;
 
