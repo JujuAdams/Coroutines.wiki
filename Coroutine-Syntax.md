@@ -29,6 +29,8 @@ The following are valid command macros used to define coroutines. Please remembe
 
 &nbsp;
 
+## Basics
+
 ### `CO_BEGIN` and `CO_END`
 
 ```GML
