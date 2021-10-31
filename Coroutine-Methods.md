@@ -1,0 +1,75 @@
+### `.Get()`
+
+**Returns**: Any type, a value that has been passed by `YIELD...THEN`, `RETURN...THEN`, or `PAUSE...THEN`
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+If no value has been returned from the coroutine then this method returns `undefined`. The returned value is reset to `undefined` after resuming execution after a `YIELD...THEN` or `PAUSE...THEN` command. if the coroutine reaches the end of its code, the return value is reset to `undefined`; if you'd like a coroutine to return a specific value, use the `RETURN` command (as is normal for other GML functions). If the coroutine is cancelled using the `.Cancel()` method then the return value is also reset to `undefined`.
+
+&nbsp;
+
+### `.GetPaused()`
+
+**Returns**: Boolean, whether the coroutine was paused using the `PAUSE...THEN` command
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+&nbsp;
+
+### `.Resume()`
+
+**Returns**: `undefined`
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Resumes execution of the coroutine after it has been paused. If the coroutine was not paused then this method does nothing. `.Resume()` resets the returned value for the coroutine to `undefined`.
+
+&nbsp;
+
+### `.GetComplete()`
+
+**Returns**: Boolean, whether the coroutine has completed
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+A coroutine is considered "complete" when any of the three following things happens:
+
+1. The coroutine runs out of code to execute, much like you'd expect with normal functions
+2. Upon reaching a `RETURN...THEN` [command](Coroutine-Syntax)
+3. When the coroutine is cancelled using the `.Cancel()` method (see below)
+
+In any case, the [`CO_ON_COMPLETE`](CO_ON_COMPLETE) completion code is executed.
+
+&nbsp;
+
+### `.Cancel()`
+
+**Returns**: `undefined`
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine-Syntax) completion code will be executed accordingly. `.Cancel()` resets the returned value for the coroutine to `undefined`.
+
+&nbsp;
+
+### `.Restart()`
+
+**Returns**: `undefined`
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax).
+
+**Please note that this method does not reset variables set in the coroutine.**
