@@ -1,3 +1,7 @@
+*This page is a high-level description of how coroutines can help you make your game. If you'd like more technical descriptions, please see [[How does coroutine execution work?]] and [[How do we extend GML?]].*
+
+&nbsp;
+
 When you write code and run your game, the code that you wrote is executed sequentially, with one command being executed immediately after the previous command has finished. We store code in functions with the intention that the program will move from one function to the next, making the game work. When the program enters into a function it has to complete the entire function (or at least up to a `return` command) before the program can exit the function and run other code. This is called "synchronous execution" and this is the way GameMaker works - code is run synchronously, one line after another, thousands of lines of code per frame spread over hundreds of functions.
 
 Asynchronous functions operate differently. Asynchronous functions **don't** have to fully complete all their code before the program can leave that function and do something else and, crucially, asynchronous functions can pick up where they left off and resume execution from where they were paused. This means you can write some code that, in the middle of it, can allow the overarching program to go do something else and come back to the function later.
