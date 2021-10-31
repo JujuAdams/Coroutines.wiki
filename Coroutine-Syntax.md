@@ -115,6 +115,7 @@ CO_END
 
 ### `RETURN <expression>`
 
+```GML
 coroutineRootStruct = CO_BEGIN
     IF oPlayer.x > 55 THEN
         RETURN "Too far right"
@@ -123,6 +124,7 @@ coroutineRootStruct = CO_BEGIN
         RETURN "Playing cutscene"
     END_IF
 CO_END
+```
 
 `RETURN` instructs the coroutine to immediately [complete](Coroutine-Methods#getcomplete) execution and return the given value. Unlike `YIELD` or `PAUSE`, the coroutine's execution is stopped entirely (though the coroutine may be restarted with the [`.Restart()`](Coroutines-Method) method). The value emitted by `RETURN` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified after `RETURN` then `undefined` will be returned by `.Get()`.
 
@@ -133,37 +135,54 @@ CO_END
 ## Loops
 
 ### `END`
-    Necessary to terminate a REPEAT or WHILE or FOREACH loop. It must not be used in other contexts.
+
+```
+coroutineRootStruct = CO_BEGIN
+    REPEAT 5 THEN
+        show_debug_message("Five messages!");
+    END
+CO_END
+```
+
+Has no utility on its own. `END` is, however, necessary to terminate a `REPEAT`, `WHILE`, or `FOREACH` loop. It must not be used in other contexts.
+
+&nbsp;
 
 ### `REPEAT <expression> THEN <function> END`
-    Analogous to GameMaker's own repeat() loop. It is not necessary to use this macro in all
-    cases to replace standard repeat() loops. There are two cases where using REPEAT...POP
-    is advised:
-    
-    1) When the repeat() loop would otherwise contain a YIELD or RETURN command
-    2) When the repeat() loop contains expensive, time-consuming code
-    
-    REPEAT syntax must look like this:
-    
-        REPEAT <expression> THEN
-            //Further operations
-        POP
+
+```
+coroutineRootStruct = CO_BEGIN
+    REPEAT 5 THEN
+        show_debug_message("Five messages!");
+    END
+CO_END
+```
+
+Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this macro in *all* cases to replace standard `repeat()` loops. The use of a `REPEAT..END` loop is *required* only when the `repeat()` loop would otherwise contain a `YIELD...THEN`, `PAUSE...THEN` or `RETURN` command.
 
 &nbsp;
 
 ### `WHILE <condition> THEN <function> END`
-    Analogous to GameMaker's own while() loop. It is not necessary to use this macro in all
-    cases to replace standard while() loops. There are two cases where using WHILE...POP
-    is advised:
+
+```
+coroutineRootStruct = CO_BEGIN
+    //Create a fireball
+    fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
     
-    1) When the while() loop would otherwise contain a YIELD or RETURN command
-    2) When the while() loop contains expensive, time-consuming code
+    //Wait until the fireball has risen above the player by 30 pixels
+    WHILE fireball.y < fireball.ystart - 30 THEN
+        fireball.y -= 5;
+        YIELD THEN
+    END
     
-    WHILE syntax must look like this:
+    //Then shoot the fireball at the nearest enemy!
+    nearest = instance_nearest(fireball.x, fireball.ystart, oEnemy);
+    fireball.direction = point_direction(fireball.x, fireball.y, nearest.x, nearest.y);
+    fireball.speed = 11;
+CO_END
+```
     
-        WHILE <condition> THEN
-            //Further operations
-        POP
+`WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE..END` loop is *required* only when the `while()` loop would otherwise contain a `YIELD...THEN`, `PAUSE...THEN` or `RETURN` command.
 
 &nbsp;
 
