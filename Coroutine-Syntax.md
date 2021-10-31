@@ -20,7 +20,7 @@ Creating a coroutine will automatically add it to a global list of coroutines to
 
 ### `CO_ON_COMPLETE`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     list = ds_list_create();
 CO_ON_COMPLETE
@@ -37,7 +37,7 @@ CO_END
 
 ### `THEN`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     show_debug_message("This will");
     THEN
@@ -49,7 +49,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     REPEAT 5 THEN
         show_debug_message("Five messages!");
@@ -65,7 +65,7 @@ CO_END
 
 ### `YIELD <expression> THEN`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     show_debug_message("This will");
     YIELD THEN
@@ -77,7 +77,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     i = 1;
     REPEAT 5 THEN
@@ -95,7 +95,7 @@ CO_END
 
 ### `PAUSE <expression> THEN`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     show_debug_message("Look left");
     PAUSE "left" THEN
@@ -136,7 +136,7 @@ CO_END
 
 ### `END`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     REPEAT 5 THEN
         show_debug_message("Five messages!");
@@ -150,7 +150,7 @@ Has no utility on its own. `END` is, however, necessary to terminate a `REPEAT`,
 
 ### `REPEAT <expression> THEN <function> END`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     REPEAT 5 THEN
         show_debug_message("Five messages!");
@@ -164,7 +164,7 @@ Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this ma
 
 ### `WHILE <condition> THEN <function> END`
 
-```
+```GML
 coroutineRootStruct = CO_BEGIN
     //Create a fireball
     fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
@@ -187,23 +187,48 @@ CO_END
 &nbsp;
 
 ### `FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`
-    Convience feature that iterates over either 1) an array 2) a struct 3) the YIELD output
-    from a coroutine. Care should be taken not to modify an array or struct because the total
-    number of iterations is calculated when the FOREACH loop begins. When iterating over the
-    output from a coroutine, the YIELD value is assigned to the iterator variable.
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    highestHP = 0;
+    highestInstance = noone;
     
-    FOREACH syntax must look like this:
+    //Find the enemy from our array with the highest HP
+    FOREACH instance IN global.arrayOfEnemies THEN
+        if (instance.hp > highestHP)
+        {
+            highestHP = instance.hp;
+            highestInstance = instance;
+        }
+    END
     
-        FOREACH <iteratorVariable> IN <expression> THEN
-            //Further operations
-        POP
+    //Bash them!
+    if (instance_exists(lowestInstance)) hp -= 100;
+CO_END
+```
+
+`FOREACH` is a convience feature that iterates over either
+1) an array,
+2) a struct,
+3) or the `YIELD` output from a coroutine.
+
+When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given keys from the struct. To extract values from the struct you will need to read the value out of the struct inside the loop. When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
+
+**Please note** that care should be taken not to modify an array or struct that you are iterating over. The total number of iterations is calculated when the `FOREACH...THEN` loop begins and if the size of the array or struct changes then this may cause crashes and other errors.
 
 &nbsp;
 
 ### `BREAK`
-    Analogous to GameMaker's own break command. Escapes either a REPEAT loop or a WHILE loop
-    immediately without executing the rest of the code in the loop. The remainder of the
-    code in the coroutine will execute as normal.
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    FOREACH name IN global.serverList THEN
+        if (name == global.serverToFind) BREAK;
+    END
+CO_END
+```
+
+Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, `WHILE...THEN`, or `FOREACH...THEN` loop immediately without executing the rest of the code in the loop. The remainder of the code in the coroutine will execute as normal.
 
 &nbsp;
 
