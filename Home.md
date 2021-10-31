@@ -7,3 +7,5 @@
 - [[Coroutine Syntax]]
 
 - [[Coroutine Methods]]
+
+- [[Considerations for use]]
