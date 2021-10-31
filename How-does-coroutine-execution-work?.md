@@ -71,4 +71,4 @@ By breaking down instructions into these nested arrays, we can interpret our cor
 
 These machines aren't real, after all. They're [virtual machines](https://en.wikipedia.org/wiki/Virtual_machine), a term you may have heard of before. What describing here is a very *very* simple kind of VM, but it's a VM regardless.
 
-In fact, there's a machine for every [type of instruction](Coroutine-Syntax). If you're curious, you can poke at the code that controls each type of machine by looking through the `System` folder inside the library code. It's not essential to understand how everything works in minute detail to use this library, but I think it's interesting nonetheless.
+In fact, there's a machine for every [command](Coroutine-Syntax). If you're curious, you can poke at the code that controls each type of machine by looking through the `System` folder inside the library code. It's not essential to understand how everything works in minute detail to use this library, but I think it's interesting nonetheless.
