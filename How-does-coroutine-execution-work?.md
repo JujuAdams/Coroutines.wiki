@@ -67,4 +67,4 @@ root : [
 ]
 ```
 
-By breaking down instructions into these nested arrays, we can start running logic
+By breaking down instructions into these nested arrays, we can interpret our coroutine as machines that operate on the instruction array that they have. If another machine is found nested in the instruction array then that inner machine needs to finish its instruction array first before the outer machine can continue.
