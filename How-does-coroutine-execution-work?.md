@@ -67,4 +67,8 @@ root : [
 ]
 ```
 
-By breaking down instructions into these nested arrays, we can interpret our coroutine as machines that operate on the instruction array that they have. If another machine is found nested in the instruction array then that inner machine needs to finish its instruction array first before the outer machine can continue.
+By breaking down instructions into these nested arrays, we can interpret our coroutine as a machine that iterates over its instruction array until it runs out of instructions to execute. Each instruction inside the array is in itself a machine. Whatever that inner machine needs to do, it must complete its task before the outer machine can continue through its own instruction array. Given that the root struct stops entirely when it completes its instructions but a while-loop might execute its loop hundreds of times, it stands to reason that there are multiple types of machine.
+
+These machines aren't real, after all. They're [virtual machines](https://en.wikipedia.org/wiki/Virtual_machine), a term you may have heard of before.
+
+In fact, there's a machine for every [type of instruction](Coroutine-Syntax). If you're curious, you can poke at the code that controls each type of machine by looking through the `System` folder inside the library code. It's not essential to understand how everything works in minute detail to use this library, but I think it's interesting nonetheless.
