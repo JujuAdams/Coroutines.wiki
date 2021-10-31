@@ -61,6 +61,8 @@ CO_END
 
 `THEN` by itself has no particular meaning and if used without context will simply append code blocks onto the end of the preceding code block. However, `THEN` is required syntax in multiple places and should be used as directed for those commands.
 
+&nbsp;
+
 ### `CO_PARAMS`
 
 ```GML
