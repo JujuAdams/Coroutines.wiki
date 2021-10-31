@@ -122,7 +122,7 @@ function Example()
         show_debug_message("What an incredible function.");
         REPEAT 5 THEN
             show_debug_message("Wow!");
-        POP
+        END
     CO_END
 }
 ```
