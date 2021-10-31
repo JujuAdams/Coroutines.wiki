@@ -1,0 +1,1 @@
+Coroutine execution via this library centres around the "coroutine root struct", a data container that both manages the execution of the coroutine as well as stores coroutine state (the variables that you read and write whilst the coroutine is executing).
