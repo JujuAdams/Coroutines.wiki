@@ -2,9 +2,9 @@ The following are valid command macros used to define coroutines. Please remembe
 
 - Basics
   - [`CO_BEGIN` and `CO_END`](Coroutine-Syntax#co_begin-and-co_end)
-  - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
   - [`THEN`](Coroutine-Syntax#then)
   - [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
+  - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
 - Returning Values
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
@@ -40,23 +40,6 @@ CO_END
 `CO_BEGIN` and `CO_END` are required to bracket all coroutine code. Coroutine commands must be placed within these two commands to be valid (and you will likely experience fatal compile errors otherwise). `CO_BEGIN` returns a coroutine root struct for the created coroutine instance. If you'd like to read values from the coroutine or control its execution using [methods](Coroutine-Methods) then you will need to keep a reference to the coroutine root struct.
 
 Creating a coroutine will automatically add it to a global list of coroutines to be executed every frame. Once the coroutine has [completed](Coroutine-Methods#getcomplete) it will be removed from global execution and will be available for memory collection. Of course, if you're maintaining a reference to the coroutine beyond its completion then it will not be garbage collected until the reference you hold has also been discarded.
-
-&nbsp;
-
-### `CO_ON_COMPLETE`
-
-```GML
-coroutineRootStruct = CO_BEGIN
-    list = ds_list_create();
-CO_ON_COMPLETE
-    //Clean up the list to avoid a memory leak
-    ds_list_destroy(list);
-CO_END
-```
-
-`CO_ON_COMPLETE` adds additional, final code to be executed by the coroutine when it [completes](Coroutine-Methods#getcomplete). `CO_ON_COMPLETE` will also be executed when the [`.Restart()`](Coroutine-Methods) method is called.
-
-**Please note that the contents of `CO_ON_COMPLETE` code must be simple GML.** This means you cannot use coroutine commands within the code block.
 
 &nbsp;
 
@@ -102,6 +85,23 @@ function ShowPopUpMessageTwice(_message)
 ```
 
 `CO_PARAMS` allows you to set variables in a coroutine before defining it. This is very helpful for passing in arguments if your coroutine is located inside a function that starts new coroutines.
+
+&nbsp;
+
+### `CO_ON_COMPLETE`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    list = ds_list_create();
+CO_ON_COMPLETE
+    //Clean up the list to avoid a memory leak
+    ds_list_destroy(list);
+CO_END
+```
+
+`CO_ON_COMPLETE` adds additional, final code to be executed by the coroutine when it [completes](Coroutine-Methods#getcomplete). `CO_ON_COMPLETE` will also be executed when the [`.Restart()`](Coroutine-Methods) method is called.
+
+**Please note that the contents of `CO_ON_COMPLETE` code must be simple GML.** This means you cannot use coroutine commands within the code block.
 
 &nbsp;
 
