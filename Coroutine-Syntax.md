@@ -3,7 +3,7 @@ The following are valid command macros used to define coroutines. Please remembe
 - [`CO_BEGIN` and `CO_END`](Coroutine-Syntax#co_begin-and-co_end)
 - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
 - [`THEN`](Coroutine-Syntax#then)
-- [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_params)
+- [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
 - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
 - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
 - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
