@@ -132,8 +132,10 @@ CO_END
 
 ## Loops
 
+### `END`
+    Necessary to terminate a REPEAT or WHILE or FOREACH loop. It must not be used in other contexts.
 
-REPEAT:
+### `REPEAT <expression> THEN <function> END`
     Analogous to GameMaker's own repeat() loop. It is not necessary to use this macro in all
     cases to replace standard repeat() loops. There are two cases where using REPEAT...POP
     is advised:
@@ -147,8 +149,9 @@ REPEAT:
             //Further operations
         POP
 
+&nbsp;
 
-WHILE:
+### `WHILE <condition> THEN <function> END`
     Analogous to GameMaker's own while() loop. It is not necessary to use this macro in all
     cases to replace standard while() loops. There are two cases where using WHILE...POP
     is advised:
@@ -162,8 +165,9 @@ WHILE:
             //Further operations
         POP
 
+&nbsp;
 
-FOREACH:
+### `FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`
     Convience feature that iterates over either 1) an array 2) a struct 3) the YIELD output
     from a coroutine. Care should be taken not to modify an array or struct because the total
     number of iterations is calculated when the FOREACH loop begins. When iterating over the
@@ -175,15 +179,14 @@ FOREACH:
             //Further operations
         POP
 
+&nbsp;
 
-POP:
-    Necessary to terminate a REPEAT or WHILE or FOREACH loop. It must not be used in other contexts.
-
-
-BREAK:
+### `BREAK`
     Analogous to GameMaker's own break command. Escapes either a REPEAT loop or a WHILE loop
     immediately without executing the rest of the code in the loop. The remainder of the
     code in the coroutine will execute as normal.
+
+&nbsp;
 
 ## Branching
 
