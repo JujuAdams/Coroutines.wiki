@@ -7,25 +7,25 @@ Coroutine execution in this library centres around the "coroutine root struct", 
 When a coroutine is defined, the root struct is given a sequence of instructions it must carry out. Instructions can simply be "run this block of GML", or the can be flow control (loops and branching), or they can be behaviours that require the root struct to wait for further input. Instructions are added to the root struct using function calls that look like this:
 
 ```GML
-__CoroutineFunction(function()
+__CoroutineFunction(function() //Instruction 1
 {
     i = 0;
 });
 
-__CoroutineWhile(function()
+__CoroutineWhile(function() //Instruction 2
 {
     return (i < 6);
 });
 
-__CoroutineFunction(function()
+__CoroutineFunction(function() //Instruction 3
 {
     show_debug_message("Six messages!");
     show_debug_message("(i=" + string(i) + ")");
 });
 
-__CoroutineEndLoop();
+__CoroutineEndLoop(); //Instruction 4
 
-__CoroutineFunction(function()
+__CoroutineFunction(function() //Instruction 5
 {
     show_debug_message("Done!");
 });
@@ -46,3 +46,16 @@ show_debug_message("Done!");
 It's obvious by comparing the generator function and its standard GML equivalent that the standard GML is much more compact! We solve this problem by extending what syntax can be used in GML - please see [[How do we extend GML?]] for more information.
 
 At any rate, coroutines are built using these generator function calls. All these functions are doing is pushing data into an instruction array, or changing which instruction array the data is being pushed into. We start off by writing data into the coroutine's root struct, but when we enter into the while-loop we instead start pushing data into the while-loop. After we end the while-loop we return to pushing instructions into the root struct's array again.
+
+We can visualize this by writing this out as nested arrays (I'm abbreviating function calls here for simplicity):
+
+```
+root : [
+    i = 0;                       Instruction 1
+    while (i < 6) : [            Instruction 2
+        "Six messages!"          Instruction 3
+        "(i=" + string(i) + ")"
+    ]                            Instruction 4
+    "Done!"                      Instruction 5
+]
+```
