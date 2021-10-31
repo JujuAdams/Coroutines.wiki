@@ -12,11 +12,23 @@ If no value has been returned from the coroutine then this method returns `undef
 
 ### `.GetPaused()`
 
-**Returns**: Boolean, whether the coroutine was paused using the `PAUSE...THEN` command
+**Returns**: Boolean, whether the coroutine was paused using the `PAUSE...THEN` command or the `.Pause()` method
 
 |Name|Datatype|Purpose|
 |----|--------|-------|
 |None|        |       |
+
+&nbsp;
+
+### `.Pause([returnValue])`
+
+**Returns**: `undefined`
+
+|Name           |Datatype|Purpose                                                                              |
+|---------------|--------|-------------------------------------------------------------------------------------|
+|`[returnValue]`|any     |Value to return via the `.Get()` function. If not specified, `undefined` will be used|
+
+Pauses execution of the coroutine, allowing it to be resumed at some later point. Coroutines that are waiting for an async event via the `ASYNC_AWAIT_*` commands will be paused after the `ASYNC_AWAIT_*` code has completed, this is so that async events cannot be accidentally missed. If the coroutine is already paused or has already completed then this method does nothing.
 
 &nbsp;
 
@@ -28,7 +40,7 @@ If no value has been returned from the coroutine then this method returns `undef
 |----|--------|-------|
 |None|        |       |
 
-Resumes execution of the coroutine after it has been paused. If the coroutine was not paused then this method does nothing. `.Resume()` resets the returned value for the coroutine to `undefined`.
+Resumes execution of the coroutine after it has been paused. If the coroutine was not paused or has already completed then this method does nothing. `.Resume()` resets the returned value for the coroutine to `undefined`.
 
 &nbsp;
 
