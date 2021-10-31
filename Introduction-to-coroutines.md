@@ -78,3 +78,5 @@ This syntax is a little different to normal GML. Of particular note is the use o
 `AWAIT` and `DELAY` are commands provided for convenience. `AWAIT` will pause the coroutine at that line of code until the condition returns `true`. In the example above, we're waiting for the user to press the spacebar before advancing the cutscene onto the subsequent instructions. `DELAY` will wait for a certain amount of time to pass before proceeding (measured in milliseconds).
 
 Finally, we have the unusual command `YIELD`. This function is at the heart of coroutines. When a coroutine hits a `YIELD` command it'll immediately jump out of the coroutine and allow your game to execute other instructions. In the next step, the coroutine will resume from the `YIELD` command and continue executing code.
+
+And making cutscenes easier to deal with is only the start: coroutines can be used for UI animation, complex networking protocols, REST API and OAuth flows, multi-stage visual effects, asynchronous save/load (required for console development), and more still. They're fantastically useful, and now they're in GameMaker.
