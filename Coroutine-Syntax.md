@@ -4,6 +4,8 @@ The following are valid command macros used to define coroutines. Please remembe
 
 &nbsp;
 
+&nbsp;
+
 ### `CO_BEGIN` and `CO_END`
 
 ```GML
@@ -58,6 +60,25 @@ CO_END
 ```
 
 `THEN` by itself has no particular meaning and if used without context will simply append code blocks onto the end of the preceding code block. However, `THEN` is required syntax in multiple places and should be used as directed for those commands.
+
+### `CO_PARAMS`
+
+```GML
+function ShowPopUpMessageTwice(_message)
+{
+    CO_PARAMS.message = _message;
+    
+    return CO_BEGIN
+        show_message(_message);
+        DELAY 1000 THEN
+        show_message(_message);
+    CO_END
+}
+```
+
+`CO_PARAMS` allows you to set variables in a coroutine before defining it. This is very helpful for passing in arguments if your coroutine is located inside a function that starts new coroutines.
+
+&nbsp;
 
 &nbsp;
 
@@ -129,6 +150,8 @@ CO_END
 `RETURN` instructs the coroutine to immediately [complete](Coroutine-Methods#getcomplete) execution and return the given value. Unlike `YIELD` or `PAUSE`, the coroutine's execution is stopped entirely (though the coroutine may be restarted with the [`.Restart()`](Coroutines-Method) method). The value emitted by `RETURN` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified after `RETURN` then `undefined` will be returned by `.Get()`.
 
 **Please note that a `RETURN` command does not need to be followed by a `THEN` command.** Anything written after the `RETURN` command will, of course, never be executed, much like GML's native `return` command.
+
+&nbsp;
 
 &nbsp;
 
@@ -236,6 +259,8 @@ Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, 
 
 &nbsp;
 
+&nbsp;
+
 ## Branching
 
 ### `IF <condition> THEN <function> END_IF` (and `ELSE` and `ELSE_IF`)
@@ -260,6 +285,8 @@ CO_END
 Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself. `ELSE` and `ELSE_IF` are also supported.
 
 **Please note** that `ELSE IF` is incorrect syntax and will lead to compile errors, please ensure you use `ELSE_IF`.
+
+&nbsp;
 
 &nbsp;
 
