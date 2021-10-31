@@ -59,6 +59,8 @@ CO_END
 
 &nbsp;
 
+## Returning values
+
 ### `YIELD <expression> THEN`
 
 ```
