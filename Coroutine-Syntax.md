@@ -267,46 +267,79 @@ Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by 
 
 ### `ASYNC_AWAIT_* <function> THEN`
 
-AWAIT_ASYNC_HTTP:
-AWAIT_ASYNC_SOCIAL:
-AWAIT_ASYNC_SAVE_LOAD:
-AWAIT_ASYNC_DIALOG:
-AWAIT_ASYNC_SYSTEM:
-AWAIT_ASYNC_STEAM:
-    Waits for the relevant async event to be triggered. A block of code is executed
-    every time that async event is triggered, regardless of whether that async event
-    is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker
-    is designed.
+```GML
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("Starting leaderboard pull");
+    handle = steam_download_scores("Game Scores", 1, 10);
     
-    The code that follows the AWAIT_ASYNC_* command cannot contain any coroutine macros
-    (with the exception of ASYNC_COMPLETE). This is because async_load will often
-    contain data that is volatile, data that will not persistent beyond the end of the
-    async event. If you'd like to perform expensive operations on data that's returned
-    by an async event, you should make a copy of it and then process that data outside
-    of the AWAIT_ASYNC_* block.
+    ASYNC_AWAIT_STEAM
+        if (async_load < 0)
+        {
+            show_debug_message("Leaderboard request timed out");
+        }
+        else if (async_load[? "id"] == handle)
+        {
+           show_debug_message("Leaderboard data received");
+            global.scores = array_resize(0);
+            
+            var _list = map[? "entries"];
+            var _i = 0;
+            repeat(ds_list_size(_list))
+            {
+                var _data = _list[| _i];
+                array_push(global.scores, {name : _data[? "name"], score : _data[? "score"], rank : _data[? "rank"]});
+                _i++;
+            }
+            
+            ASYNC_COMPLETE
+        }
+    END
     
-    AWAIT_ASYNC_* code may be executed when an operation has timed out. By default,
-    no timeout duration is set and operations may hang forever. You can customize
-    the timeout duration using the TIMEOUT macro (see below). When an async operation
-    times out, async_load is a negative number. You should always write code to check
-    if an async operation has timed out i.e. you should always handle the cases where
-    async_load is negative.
+    show_debug_message("Leaderboard pull complete");
+CO_END
+```
+
+`ASYNC_AWAIT_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `ASYNC_AWAIT_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered. The standard GML function located between `ASYNC_AWAIT_*` and `END` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
     
-    AWAIT_ASYNC_* syntax must look like this:
+The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine macros (with the exception of ASYNC_COMPLETE). This is because `async_load` will often contain volatile data will not persistent beyond the end of the async event. If you'd like to perform extensive operations on data that's returned by an async event, you should make a copy of it and then process that data outside of the `AWAIT_ASYNC_*` code block.
     
-        AWAIT_ASYNC_*
-            if (async_load < 0) <code to execute when an async event times out>
-            <code to execute when receiving an async event>
-            if (<condition>) ASYNC_COMPLETE;
-        THEN
-        //Further operations
+`AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` is negative.
+    
+The following async await commands are supported:
+- AWAIT_ASYNC_HTTP
+- AWAIT_ASYNC_NETWORKING
+- AWAIT_ASYNC_SOCIAL
+- AWAIT_ASYNC_SAVE_LOAD
+- AWAIT_ASYNC_DIALOG
+- AWAIT_ASYNC_SYSTEM
+- AWAIT_ASYNC_STEAM
+
+These are the most common async events that get used in GameMaker. If you'd like additional async events to be added then please [let me know](https://github.com/JujuAdams/Coroutines/issues) and they'll go into an official release.
 
 &nbsp;
 
 ### `ASYNC_COMPLETE`
-    Indicates that the async operation has completed and the coroutine should continue
-    execution of code. If you do not execute this command inside your async code block
-    then the async operation may hang indefinitely.
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    handle = get_string_async("Please enter your name", "Juju Adams");
+    result = "";    
+
+    ASYNC_AWAIT_DIALOG
+        if (async_load[? "id"] == handle)
+        {
+            if (async_load[? "status"]) result = async_load[? "string"];
+            ASYNC_COMPLETE
+        }
+    END
+    
+    RETURN result;
+CO_END
+```
+
+`ASYNC_COMPLETE` is an essential component of the `ASYNC_AWAIT_*` command. It indicates that the async operation has completed and the coroutine should continue execution of code. If you do not call `ASYNC_COMPLETE` inside your async code block then the async operation may hang indefinitely.
+
+**Please note** that `ASYNC_COMPLETE` should not be called outside of `ASYNC_AWAIT_*` code blocks otherwise you will see unpredictable behaviour.
 
 &nbsp;
 
