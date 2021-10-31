@@ -1,0 +1,102 @@
+At first glance, adding new language features to GML seems like magic. When writing a library, or really any interchangeable code, we usually prioritise interacting with systems via functions. Some libraries encourage you to edit variables directly, others use shaders or surfaces to achieve the desired effect, and many libraries use macros and enums to represent constants specific to that library.
+
+Macros are very powerful, however. Macros effectively insert whatever their value is directly into the code. Typically, we'd set a macro to a string or a number, and occasionally we'll use a macro as an expression that we want to use in multiple places. For example,
+
+```
+#macro ON_DIRECTX  ((os_type == os_windows) or (os_type == os_xboxone) or (os_type == os_xboxseriesxs) or (os_type == os_uwp))
+```
+
+We can then use `ON_DIRECTX` elsewhere in the codebase to execute different behaviour depending on whether the game is running on a DirectX platform (this is useful for fixing issues with UV coordinates). Here, the macro is being used an enclosed expression - it's entirely self-contained and can be dropped in wherever it's needed without further consideration.
+
+This library uses many macros, but most of the these macro are **not** self-contained. The macros in this library insert **incomplete** expressions into code. In order to produce valid, complete expressions the macro must be used together. This sounds like a problem initially, but it allows us to create a grammar that can express complicated structures.
+
+Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptually the most complicated but getting to grips with how they work explains how the rest of the custom syntax macros fit together.
+
+```
+#macro CO_BEGIN                ((function(){__CoroutineFunction(function(){
+#macro CO_END                  });\
+                               if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");\
+                               array_resize(global.__coroutineStack, 0);\
+                               global.__coroutineNext.coroutineCreator=self;\
+                               global.__coroutineNext.__Execute();\
+                               var _result = global.__coroutineNext;\
+                               global.__coroutineNext = __CoroutineBegin();\
+                               return _result;\
+                               })())
+```
+
+This is pretty complicated code, and uses a multi-line macro which are often hard to read, so let's use this in context to make things easier.
+
+```
+function Example()
+{
+    return CO_BEGIN
+        show_debug_message("What an incredible function.");
+    CO_END
+}
+```
+
+This expands out to:
+
+```
+function Example()
+{
+    // CO_BEGIN
+    return ((function(){__CoroutineFunction(function(){
+    
+    //The single line of code we put in the coroutine
+    show_debug_message("What an incredible function.");
+    
+    //CO_END
+    });
+    if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");
+    array_resize(global.__coroutineStack, 0);
+    global.__coroutineNext.coroutineCreator=self;
+    global.__coroutineNext.__Execute();
+    var _result = global.__coroutineNext;
+    global.__coroutineNext = __CoroutineBegin();
+    return _result;
+    })())
+}
+```
+
+You can see that we're using macros to insert legitimate GML around the content of the coroutine. Let's take another step to tease apart the actual operations that are going on.
+
+```
+function Example()
+{
+    var _generatorfunction = function()
+    {
+        //Add some code for execution to the coroutine
+        __CoroutineFunction(function()
+        {
+            show_debug_message("What an incredible function.");
+        });
+        
+        //Check to make sure we've not got a hanging loop
+        if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");
+        
+        //Clear out the stack for subsequent use
+        array_resize(global.__coroutineStack, 0);
+        
+        //Pass in the current scope to the scope of the coroutine root struct
+        global.__coroutineNext.coroutineCreator = self;
+        
+        //Start execution of the coroutine in
+        global.__coroutineNext.__Execute();
+        
+        //Store the coroutine root struct temporarily...
+        var _result = global.__coroutineNext;
+
+        //...because we're going to generate a brand new coroutine for use
+        //We do this because we want to be able to set coroutine parameters using CO_PARAMS before a CO_BEGIN
+        global.__coroutineNext = __CoroutineBegin();
+
+        //Return the coroutine struct we just added the code to
+        return _result;
+    })
+    
+    //Run the generator function and return its value (the coroutine root struct)
+    return _generatorFunction();
+}
+```
