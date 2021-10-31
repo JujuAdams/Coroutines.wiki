@@ -1,3 +1,5 @@
+*Before proceeding, you might find it useful to read [[How does coroutine execution work?]]*
+
 At first glance, adding new language features to GML seems like magic. When writing a library, or really any interchangeable code, we usually prioritise interacting with systems via functions. Some libraries encourage you to edit variables directly, others use shaders or surfaces to achieve the desired effect, and many libraries use macros and enums to represent constants specific to that library.
 
 Macros are very powerful, however. Macros effectively insert whatever their value is directly into the code. Typically, we'd set a macro to a string or a number, and occasionally we'll use a macro as an expression that we want to use in multiple places. For example,
