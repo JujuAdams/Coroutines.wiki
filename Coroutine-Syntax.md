@@ -191,11 +191,10 @@ Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this ma
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    //Create a fireball
     fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
     
     //Wait until the fireball has risen above the player by 30 pixels
-    WHILE fireball.y < fireball.ystart - 30 THEN
+    WHILE fireball.y <= fireball.ystart - 30 THEN
         fireball.y -= 5;
         YIELD THEN
     END
@@ -372,7 +371,22 @@ CO_END
 
 &nbsp;
 
-### `TIMEOUT`
+### `TIMEOUT <duration> THEN`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    handle = get_string_async("Please enter your name", "Juju Adams"); 
+
+    ASYNC_AWAIT_NETWORKING
+        if (async_load[? "id"] == handle)
+        {
+            if (async_load[? "status"]) result = async_load[? "string"];
+            ASYNC_COMPLETE
+        }
+    TIMEOUT 6000 THEN //Wait 6 seconds before timing out (6000 milliseconds)
+CO_END
+```
+
     Adds a timeout behaviour to an AWAIT_ASYNC_* command. By default, AWAIT_ASYNC_* commands
     have no timeout duration and it is possible for operations to hang forever. The TIMEOUT
     command macro is used to set a timeout duration to handle failed operations. The timeout
@@ -396,17 +410,49 @@ CO_END
 ## Helpers
 
 ### `AWAIT <condition> THEN`
-    Waits for its condition to return <true> then continues with execution.
-    AWAIT syntax must look like this:
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
+    fireball.hspeed = -5;
     
-        AWAIT <condition> THEN
-        //Further operations
+    //Wait until the fireball has risen above the player by 30 pixels
+    AWAIT fireball.y <= fireball.ystart - 30 THEN
+    
+    //Then shoot the fireball at the nearest enemy!
+    nearest = instance_nearest(fireball.x, fireball.ystart, oEnemy);
+    fireball.direction = point_direction(fireball.x, fireball.y, nearest.x, nearest.y);
+    fireball.speed = 11;
+CO_END
+```
+
+`AWAIT` is a convenience behaviour that will check its condition before continuing with code execution. If the condition returns `true` then execution will continue immediately. However, if the condition returns `false` then the coroutine will temporarily stop execution until the next frame (much like `YIELD...THEN`, albeit `AWAIT` will yield with a value of `undefined`).
+
+**Please note** that whilst a coroutine is waiting at an `AWAIT` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
 
 &nbsp;
 
 ### `DELAY <expression> THEN`
-    Waits for a given amount of real time to pass. DELAY durations are measured in milliseconds.
-    DELAY syntax must look like this:
-    
-        DELAY <expression> THEN
-        //Further operations
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    WHILE instance_exists(oRainbow) THEN
+        oRainbow.image_blend = c_red;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_orange;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_yellow;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_lime;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_aqua;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_purple;
+        DELAY 500 THEN
+    END
+CO_END
+```
+
+`DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
+
+**Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
