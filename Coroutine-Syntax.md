@@ -371,39 +371,44 @@ CO_END
 
 &nbsp;
 
-### `TIMEOUT <duration> THEN`
+### `ASYNC_AWAIT_* <function> TIMEOUT <duration> THEN`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    handle = get_string_async("Please enter your name", "Juju Adams"); 
+    show_debug_message("HTTP GET started");
+    handle = http_get("https://www.jujuadams.com/");
 
-    ASYNC_AWAIT_NETWORKING
-        if (async_load[? "id"] == handle)
+    ASYNC_AWAIT_HTTP
+        if (async_load < 0) //Handle the timeout case
         {
-            if (async_load[? "status"]) result = async_load[? "string"];
+            show_debug_message("HTTP GET timed out");
             ASYNC_COMPLETE
         }
+        if (async_load[? "id"] == handle)
+        {
+            if (async_load[? "status"] == 0)
+            {
+                show_debug_message("HTTP GET succeeded");
+                show_debug_message(async_load[? "result"]);
+                ASYNC_COMPLETE
+            }
+            else if (async_load[? "status"] < 0)
+            {
+                show_debug_message("HTTP GET failed with error code " + string(async_load[? "http_status"]));
+                ASYNC_COMPLETE
+            }
+        }
     TIMEOUT 6000 THEN //Wait 6 seconds before timing out (6000 milliseconds)
+
+    show_debug_message("HTTP GET complete");
 CO_END
 ```
 
-    Adds a timeout behaviour to an AWAIT_ASYNC_* command. By default, AWAIT_ASYNC_* commands
-    have no timeout duration and it is possible for operations to hang forever. The TIMEOUT
-    command macro is used to set a timeout duration to handle failed operations. The timeout
-    duration is measured in milliseconds.
+Async operations, especially those to servers, often run into issues and requests time out. `TIMEOUT...THEN` adds a timeout behaviour to an `AWAIT_ASYNC_*` command to handle cases where unreported failure is possible. By default, `AWAIT_ASYNC_*` commands have no timeout duration and it is possible for operations to hang forever. The timeout duration (the number between `TIMEOUT` and `THEN`) is measured in milliseconds.
     
-    When async code is executed but the operation has timed out, async_load will be
-    set to a negative number. You should always write code to handle cases where async_load
-    is a negative number to avoid unexpected problems.
-    
-    TIMEOUT syntax must look like this:
-    
-        AWAIT_ASYNC_*
-            if (async_load < 0) <code to execute when an async event times out>
-            <code to execute when receiving an async event>
-            if (<condition>) ASYNC_COMPLETE;
-        TIMEOUT <expression> THEN
-        //Further operations
+When async code is executed but the operation has timed out, `async_load` will be set to a negative number. You should always write behaviour into your `ASYNC_AWAIT_*` blocks to handle cases where `async_load` is a negative number to avoid unexpected problems.
+
+**Please note** that `TIMEOUT...THEN` replaces the `END` command that is usually required for `ASYNC_AWAIT_*` commands.
 
 &nbsp;
 
