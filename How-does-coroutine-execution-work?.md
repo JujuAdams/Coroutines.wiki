@@ -1,5 +1,7 @@
 *This document explains the process by which coroutines are built using function calls and how coroutines are executed. If you're looking for an explanation of the inner working of the GML syntax extension, please see [[How do we extend GML?]]*
 
+&nbsp;
+
 Coroutine execution in this library centres around the "coroutine root struct", a data container that both manages the execution of the coroutine as well as stores coroutine state (the variables that you read and write whilst the coroutine is executing). When a coroutine is created, it is registered in a global list of coroutines that are processed every frame. When a coroutine [completes](Coroutines/wiki/Coroutine-Methods#getcomplete) it is removed from that global list meaning the memory allocated to it can be freed as well, provided that your code isn't holding a reference to it.
 
 When a coroutine is defined, the root struct is given a sequence of instructions it must carry out. Instructions can simply be "run this block of GML", or the can be flow control (loops and branching), or they can be behaviours that require the root struct to wait for further input. Instructions are added to the root struct using function calls that look like this:
