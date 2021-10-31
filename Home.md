@@ -1,3 +1,9 @@
+<h1 align="center">Coroutines</h1>
+
+<p align="center">Asynchronous execution in GML for GameMaker Studio 2.3 by <b>@jujuadams</b></p>
+
+&nbsp;
+
 - [[Introduction to coroutines]]
 
 - [[How does coroutine execution work?]]
