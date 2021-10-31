@@ -1,6 +1,25 @@
 The following are valid command macros used to define coroutines. Please remember that the code that goes in between each coroutine command macro is in separate GML functions. These functions are executed in the same scope (the coroutine root struct) but otherwise they cannot share local variables ("var" variables) due to being in separate functions.
 
 - [`CO_BEGIN` and `CO_END`](Coroutine-Syntax#co_begin-and-co_end)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`THEN`](Coroutine-Syntax#then)
+- [`CO_PARAMS`](Coroutine-Syntax#co_params)
+- [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
+- [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+- [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
 
 &nbsp;
 
