@@ -59,7 +59,7 @@ CO_END
 
 &nbsp;
 
-## Returning values
+## Returning Values
 
 ### `YIELD <expression> THEN`
 
@@ -109,20 +109,26 @@ CO_END
 
 **Please note that a `PAUSE` command must be followed by a `THEN` command.** If you forget a `THEN` command then code will mysteriously fail to run and will appear to be "skipped over".
 
+&nbsp;
 
-RETURN:
-    Instructs the coroutine to immediately stop execution and return a value. Unlike PAUSE,
-    the coroutine's execution is stopped entirely (though the coroutine may be restarted with
-    the .Restart() method). This "full stop" behaviour also applies to coroutines set to
-    execute continuously (see .SetContinuous()) wherein a continuously executing coroutine
-    will not restart if a RETURN command is encountered.
-    
-    The value returned by this command can be read from the coroutine using the .Get() method.
-    
-    RETURN syntax must look like this:
-    
-        RETURN <expression> THEN
-        //Further operations
+### `RETURN <expression>`
+
+coroutineRootStruct = CO_BEGIN
+    IF oPlayer.x > 55 THEN
+        RETURN "Too far right"
+    ELSE
+        CutsceneFindMyFroggy();
+        RETURN "Playing cutscene"
+    END_IF
+CO_END
+
+`RETURN` instructs the coroutine to immediately [complete](Coroutine-Methods#getcomplete) execution and return the given value. Unlike `YIELD` or `PAUSE`, the coroutine's execution is stopped entirely (though the coroutine may be restarted with the [`.Restart()`](Coroutines-Method) method). The value emitted by `RETURN` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified after `RETURN` then `undefined` will be returned by `.Get()`.
+
+**Please note that a `RETURN` command does not need to be followed by a `THEN` command.** Anything written after the `RETURN` command will, of course, never be executed, much like GML's native `return` command.
+
+&nbsp;
+
+## Loops
 
 
 REPEAT:
