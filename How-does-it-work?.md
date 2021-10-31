@@ -163,3 +163,5 @@ var _generatorfunction = function()
     //(Do more CO_END stuff here)
 });
 ```
+
+Now it is hopefully clear how these macros, used as incomplete expressions, link together to generate valid GML. In reality, these macros aren't doing anything more than calling functions like any other library. Their strength is in how the functional components are hidden from view which makes it a lot easier to write code without getting caught up on function calls that clutter the screen.
