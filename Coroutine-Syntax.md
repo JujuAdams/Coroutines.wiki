@@ -238,7 +238,7 @@ Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, 
 
 ## Branching
 
-### `IF <condition> THEN <function> END_IF`
+### `IF <condition> THEN <function> END_IF` (and `ELSE` and `ELSE_IF`)
 
 ```GML
 coroutineRootStruct = CO_BEGIN
@@ -257,11 +257,9 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself.
+Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself. `ELSE` and `ELSE_IF` are also supported.
 
-### `... ELSE <function> END_IF`
-
-### `... ELSE_IF <condition> THEN <function> ...`
+**Please note** that `ELSE IF` is incorrect syntax and will lead to compile errors, please ensure you use `ELSE_IF`.
 
 &nbsp;
 
