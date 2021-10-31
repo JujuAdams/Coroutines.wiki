@@ -70,6 +70,6 @@ Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine
 |----|--------|-------|
 |None|        |       |
 
-Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax).
+Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). This method can be called from within the coroutine to create infinitely looping code, which is useful for AI or procedural generation.
 
 **Please note that this method does not reset variables set in the coroutine.**
