@@ -151,7 +151,7 @@ var _generatorfunction = function()
     
     //END
     });
-    __CoroutineEnd();
+    __CoroutineEndLoop();
     __CoroutineFunction(function()
     {
     
