@@ -23,9 +23,14 @@ __CoroutineFunction(function() //Instruction 3
     show_debug_message("(i=" + string(i) + ")");
 });
 
-__CoroutineEndLoop(); //Instruction 4
+__CoroutineYield(function() //Instruction 4
+{
+    return i;
+});
 
-__CoroutineFunction(function() //Instruction 5
+__CoroutineEndLoop(); //Instruction 5
+
+__CoroutineFunction(function() //Instruction 6
 {
     show_debug_message("Done!");
 });
@@ -39,6 +44,7 @@ while (i < 6)
 {
     show_debug_message("Six messages!");
     show_debug_message("(i=" + string(i) + ")");
+    //YIELD...THEN has no equivalent!
 }
 show_debug_message("Done!");
 ```
@@ -51,11 +57,14 @@ We can visualize this by writing this out as nested arrays (I'm abbreviating fun
 
 ```
 root : [
-    i = 0;                       Instruction 1
-    while (i < 6) : [            Instruction 2
-        "Six messages!"          Instruction 3
-        "(i=" + string(i) + ")"
-    ]                            Instruction 4
-    "Done!"                      Instruction 5
+    i = 0,                        Instruction 1
+    while (i < 6) : [             Instruction 2
+        "Six messages!",          Instruction 3
+        "(i=" + string(i) + ")",
+        YIELD i,                  Instruction 4
+    ],                            Instruction 5
+    "Done!"                       Instruction 6
 ]
 ```
+
+By breaking down instructions into these nested arrays, we can start running logic
