@@ -195,9 +195,9 @@ CO_END
     typically not required to use these particular macros. You should use these macros if
     the if-branch (or else-branch etc.) contains a YIELD or RETURN command.
 
-### `IF...THEN... ELSE <function> END_IF`
+### `... ELSE <function> END_IF`
 
-### `IF...THEN... ELSE_IF <condition> THEN <function> END_IF`
+### `... ELSE_IF <condition> THEN ...`
 
 &nbsp;
 
