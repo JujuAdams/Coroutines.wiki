@@ -1,4 +1,4 @@
-As with any library, there are some nuances to bear in mind. Coroutines, due to their asynchronous nature, are liable to be tricky to debug. They can also be overused, solving problems through over-engineered solutions. Here's our best guidance on what to do and what to avoid when using coroutines.
+As with any library, there are some nuances to bear in mind. Coroutines, due to their asynchronous nature, are liable to be tricky to debug. They can also be overused, solving problems through over-engineered solutions. Here's our best guidance on what to do, and what to avoid, when using coroutines.
 
 &nbsp;
 
