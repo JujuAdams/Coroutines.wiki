@@ -96,9 +96,68 @@ function Example()
 
         //Return the coroutine struct we just added the code to
         return _result;
-    })
+    });
     
     //Run the generator function and return its value (the coroutine root struct)
     return _generatorFunction();
 }
+```
+
+It's kinda incredible how much we can do with macros. With two tiny statements, `CO_BEGIN` and `CO_END`, we can unpack an entire function inside another function! You'll notice that `CO_BEGIN` ends with `__CoroutineFunction(function() {` and `CO_END` starts with `});`. This enabled the two macros to be used to encapsulate code inside a function. This is a repeating pattern with macros that this library uses: a macro will either open up a new function or close a function.
+
+Let's make our example a bit more complex. First up, let's introduce three more macros.
+
+```GML
+#macro REPEAT  });__CoroutineRepeat(function(){return 
+#macro THEN    });__CoroutineFunction(function(){
+#macro END     });__CoroutineEnd();__CoroutineFunction(function(){
+```
+
+...and now the coroutine itself...
+
+```GML
+function Example()
+{
+    return CO_BEGIN
+        show_debug_message("What an incredible function.");
+        REPEAT 5 THEN
+            show_debug_message("Wow!");
+        POP
+    CO_END
+}
+```
+
+...which unpacks to the following generator function:
+
+```GML
+//CO_BEGIN
+var _generatorfunction = function()
+{
+    __CoroutineFunction(function()
+    {
+         show_debug_message("What an incredible function.");
+    
+    //REPEAT
+    });
+    __CoroutineRepeat(function()
+    {
+        return 5 // 5 comes from the number between REPEAT and THEN
+    
+    //THEN
+    });
+    __CoroutineFunction(function()
+    {
+        show_debug_message("Wow!");
+    
+    //END
+    });
+    __CoroutineEnd();
+    __CoroutineFunction(function()
+    {
+    
+    //CO_END
+    });
+    
+    //(Do more CO_END stuff here)
+});
 ```
