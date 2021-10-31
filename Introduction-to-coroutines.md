@@ -1,4 +1,4 @@
-*This page is a high-level description of how coroutines can help you make your game. If you'd like more technical descriptions, please see [[How does coroutine execution work?]] and [[How do we extend GML?]].*
+*This page is a high-level description of how coroutines can help you make your game. If you'd like more technical descriptions, please see [[How does coroutine execution work?]] and [[How do we extend GML?]]*
 
 &nbsp;
 
