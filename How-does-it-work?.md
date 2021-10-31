@@ -2,7 +2,7 @@ At first glance, adding new language features to GML seems like magic. When writ
 
 Macros are very powerful, however. Macros effectively insert whatever their value is directly into the code. Typically, we'd set a macro to a string or a number, and occasionally we'll use a macro as an expression that we want to use in multiple places. For example,
 
-```
+```GML
 #macro ON_DIRECTX  ((os_type == os_windows) or (os_type == os_xboxone) or (os_type == os_xboxseriesxs) or (os_type == os_uwp))
 ```
 
@@ -12,7 +12,7 @@ This library uses many macros, but most of the these macro are **not** self-cont
 
 Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptually the most complicated but getting to grips with how they work explains how the rest of the custom syntax macros fit together.
 
-```
+```GML
 #macro CO_BEGIN                ((function(){__CoroutineFunction(function(){
 #macro CO_END                  });\
                                if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");\
@@ -27,7 +27,7 @@ Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptuall
 
 This is pretty complicated code, and uses a multi-line macro which are often hard to read, so let's use this in context to make things easier.
 
-```
+```GML
 function Example()
 {
     return CO_BEGIN
@@ -38,7 +38,7 @@ function Example()
 
 This expands out to:
 
-```
+```GML
 function Example()
 {
     // CO_BEGIN
@@ -62,7 +62,7 @@ function Example()
 
 You can see that we're using macros to insert legitimate GML around the content of the coroutine. Let's take another step to tease apart the actual operations that are going on.
 
-```
+```GML
 function Example()
 {
     var _generatorfunction = function()
