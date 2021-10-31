@@ -110,7 +110,7 @@ Let's make our example a bit more complex. First up, let's introduce three more 
 ```GML
 #macro REPEAT  });__CoroutineRepeat(function(){return 
 #macro THEN    });__CoroutineFunction(function(){
-#macro END     });__CoroutineEnd();__CoroutineFunction(function(){
+#macro END     });__CoroutineEndLoop();__CoroutineFunction(function(){
 ```
 
 ...and now the coroutine itself...
