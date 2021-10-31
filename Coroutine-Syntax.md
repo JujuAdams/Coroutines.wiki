@@ -306,13 +306,13 @@ The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine m
 `AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` is negative.
     
 The following async await commands are supported:
-- AWAIT_ASYNC_HTTP
-- AWAIT_ASYNC_NETWORKING
-- AWAIT_ASYNC_SOCIAL
-- AWAIT_ASYNC_SAVE_LOAD
-- AWAIT_ASYNC_DIALOG
-- AWAIT_ASYNC_SYSTEM
-- AWAIT_ASYNC_STEAM
+- `AWAIT_ASYNC_HTTP`
+- `AWAIT_ASYNC_NETWORKING`
+- `AWAIT_ASYNC_SOCIAL`
+- `AWAIT_ASYNC_SAVE_LOAD`
+- `AWAIT_ASYNC_DIALOG`
+- `AWAIT_ASYNC_SYSTEM`
+- `AWAIT_ASYNC_STEAM`
 
 These are the most common async events that get used in GameMaker. If you'd like additional async events to be added then please [let me know](https://github.com/JujuAdams/Coroutines/issues) and they'll go into an official release.
 
