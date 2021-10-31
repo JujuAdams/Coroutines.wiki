@@ -1,12 +1,18 @@
-*This document explains the basic principles behind coroutine execution, and how coroutines are built using function calls. If you're looking for an explanation of the inner workings of the GML syntax extension, please see [[How do we extend GML?]]*
+*This document explains the basic principles behind coroutine execution, and how coroutines are generated using function calls. If you're looking for an explanation of the inner workings of the GML syntax extension, please see [[How do we extend GML?]]*
 
 &nbsp;
+
+## Execution
 
 Coroutine execution in this library centres around the "coroutine root struct", a data container that both manages the execution of the coroutine as well as stores coroutine state (the variables that you read and write whilst the coroutine is executing). Whenever you write code for a coroutine, it is automatically scoped to run inside the scope of the coroutine. This means you can write code without worrying about whether you're accidentally accessing data elsewhere - in a sense, every variable in a coroutine is local. The root struct is also the target scope for executing [coroutine methods](Coroutine-Methods).
 
 When a coroutine is created, it is registered in a global list of coroutines that are processed every frame. As a result, coroutines are executed automatically and do not need additional code to run them. You can, of course, [cancel](Coroutine-Methods#cancel) or [pause](Coroutine-Methods#pausereturnvalue) the coroutine at any point using the relevant methods if you wish. When a coroutine [completes](Coroutines/wiki/Coroutine-Methods#getcomplete) it is removed from that global list meaning the memory allocated to it will be garbage collected, provided that your code isn't holding a reference to it.
 
 As mentioned above, coroutines are executed automatically every frame. Unfortunately, GameMaker doesn't make this as easy as it could and we need to actually hook into an instance's Step event somewhere for coroutines to do their thing. This is the purpose of [`CoroutineEventHook()`](https://github.com/JujuAdams/Coroutines/blob/main/scripts/CoroutineEventHook/CoroutineEventHook.gml). Note that this function also has code to handle async events - it's the same issue there, we need an instance to execute the event hook function for coroutines to receive any async events at all.
+
+&nbsp;
+
+## Generation
 
 When a coroutine is defined, the root struct is given a sequence of instructions it must carry out. Instructions can simply be "run this block of GML", or the can be flow control (loops and branching), or they can be behaviours that require the root struct to wait for further input. Instructions are added to the root struct using function calls that look like this:
 
