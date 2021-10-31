@@ -30,7 +30,7 @@ If no value has been returned from the coroutine then this method returns `undef
 
 Pauses execution of the coroutine, allowing it to be resumed at some later point. Coroutines that are waiting for an async event via the `ASYNC_AWAIT_*` commands will be paused after the `ASYNC_AWAIT_*` code has completed, this is so that async events cannot be accidentally missed. If the coroutine is already paused or has already completed then this method does nothing.
 
-**Please note that this method should not be used to pause a coroutine from within its own code. Instead, use the [`PAUSE...THEN`](Coroutine-Syntax) command.**
+**Please note that this method should not be used to pause a coroutine from within its own code.** Instead, use the [`PAUSE...THEN`](Coroutine-Syntax) command.
 
 &nbsp;
 
