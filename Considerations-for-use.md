@@ -12,6 +12,10 @@ As with any library, there are some nuances to bear in mind. Coroutines, due to 
 
 It's easy to accidentally forget a `THEN` should come after a `YIELD`, and an `END` should match a `WHILE`. Whenever you type out two-part commands always finish writing the entire structure before filling in the details (inner function, condition etc). This will ensure you never introduce facepalm-worthy glitches into your code due to incorrect syntax.
 
+### Adds `TIMEOUT` to everything that talks to a server
+
+Whilst it's easier to assume that HTTP and TCP/UDP packets are going to time out by themselves, you're often not in control of the parameters of timeout behaviours. Additionally, occasionally connections _won't_ timeout in a useful or controllable way and you'll need to implement your own anyway. Add custom timeouts where you can - it's a core feature for `ASYNC_AWAIT_*` commands for a reason.
+
 &nbsp;
 
 ## Don't
@@ -23,3 +27,7 @@ It's really easy to end up with two coroutines arguing over what the "correct" v
 ### Modify arrays/structs whilst iterating over them using `FOREACH...THEN`
 
 There's a note regarding this in the documentation for `FOREACH...THEN` but it bears re-stating: don't modify the data structure you're iterating over. It **is** going to break.
+
+### Overuse coroutines for very simple animations
+
+It's tempting to use coroutines for everything, but they aren't free to run, and they do have an overhead. For really simple animations, always consider the obvious and crude approach of sticking something in a Step event. Coroutines are fun! Don't wear them out by using them too much.
