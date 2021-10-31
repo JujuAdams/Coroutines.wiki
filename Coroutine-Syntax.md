@@ -185,6 +185,7 @@ BREAK:
     immediately without executing the rest of the code in the loop. The remainder of the
     code in the coroutine will execute as normal.
 
+## Branching
 
 IF / ELSE / ELSE_IF / END_IF:
     Analogous to GameMaker's own if/else commands. An IF must be matched by an END_IF. It is
@@ -192,20 +193,7 @@ IF / ELSE / ELSE_IF / END_IF:
     the if-branch (or else-branch etc.) contains a YIELD or RETURN command.
 
 
-AWAIT:
-    Waits for its condition to return <true> then continues with execution.
-    AWAIT syntax must look like this:
-    
-        AWAIT <condition> THEN
-        //Further operations
 
-
-DELAY:
-    Waits for a given amount of real time to pass. DELAY durations are measured in milliseconds.
-    DELAY syntax must look like this:
-    
-        DELAY <expression> THEN
-        //Further operations
 
 
 AWAIT_ASYNC_HTTP:
@@ -266,4 +254,24 @@ TIMEOUT:
             <code to execute when receiving an async event>
             if (<condition>) ASYNC_COMPLETE;
         TIMEOUT <expression> THEN
+        //Further operations
+
+&nbsp;
+
+## Helpers
+
+### `AWAIT <condition> THEN`
+    Waits for its condition to return <true> then continues with execution.
+    AWAIT syntax must look like this:
+    
+        AWAIT <condition> THEN
+        //Further operations
+
+&nbsp;
+
+### `DELAY <expression> THEN`
+    Waits for a given amount of real time to pass. DELAY durations are measured in milliseconds.
+    DELAY syntax must look like this:
+    
+        DELAY <expression> THEN
         //Further operations
