@@ -79,4 +79,8 @@ This syntax is a little different to normal GML. Of particular note is the use o
 
 Finally, we have the unusual command `YIELD`. This function is at the heart of coroutines. When a coroutine hits a `YIELD` command it'll immediately jump out of the coroutine and allow your game to execute other instructions. In the next step, the coroutine will resume from the `YIELD` command and continue executing code.
 
+&nbsp;
+
+&nbsp;
+
 And making cutscenes easier to deal with is only the start: coroutines can be used for UI animation, complex networking protocols, REST API and OAuth flows, multi-stage visual effects, asynchronous save/load (required for console development), and more still. They're fantastically useful, and now they're in GameMaker.
