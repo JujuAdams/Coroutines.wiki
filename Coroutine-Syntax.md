@@ -207,7 +207,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`FOREACH` is a convience feature that iterates over either
+`FOREACH...THEN` loops are a convience feature that iterates over either
 1) an array,
 2) a struct,
 3) or the `YIELD` output from a coroutine.
