@@ -1,4 +1,4 @@
-*This document explains the process by which coroutines are built using function calls, and how coroutines are executed. If you're looking for an explanation of the inner working of the GML syntax extension, please see [[How do we extend GML?]]*
+*This document explains the process by which coroutines are built using function calls, and how coroutines are executed. If you're looking for an explanation of the inner workings of the GML syntax extension, please see [[How do we extend GML?]]*
 
 &nbsp;
 
