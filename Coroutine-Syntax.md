@@ -158,7 +158,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this macro in *all* cases to replace standard `repeat()` loops. The use of a `REPEAT..END` loop is *required* only when the `repeat()` loop would otherwise contain a `YIELD...THEN`, `PAUSE...THEN` or `RETURN` command.
+Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this macro in *all* cases to replace standard `repeat()` loops. The use of a `REPEAT..END` loop is *required* only when the `repeat()` loop would otherwise contain a coroutine command.
 
 &nbsp;
 
@@ -182,8 +182,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
     
-`WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE..END` loop is *required* only when the `while()` loop would otherwise contain a `YIELD...THEN`, `PAUSE...THEN` or `RETURN` command.
-
+`WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE..END` loop is *required* only when the `while()` loop would otherwise contain a coroutine command.
 &nbsp;
 
 ### `FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`
@@ -222,22 +221,43 @@ When iterating over an array, the iterator variable is given values from the arr
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    FOREACH name IN global.serverList THEN
-        if (name == global.serverToFind) BREAK;
+    healthRemaining = oPlayer.hp;
+    FOREACH heart IN global.heartInstances THEN
+        heart.sprite_index = min(4, healthRemaining);
+        healthRemaining -= 4;
+        if (healthRemaining <= 0) BREAK;
     END
 CO_END
 ```
 
 Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, `WHILE...THEN`, or `FOREACH...THEN` loop immediately without executing the rest of the code in the loop. The remainder of the code in the coroutine will execute as normal.
 
+**Please note** that the standard GML `break` command will not work on coroutine loops.
+
 &nbsp;
 
 ## Branching
 
 ### `IF <condition> THEN <function> END_IF`
-    Analogous to GameMaker's own if/else commands. An IF must be matched by an END_IF. It is
-    typically not required to use these particular macros. You should use these macros if
-    the if-branch (or else-branch etc.) contains a YIELD or RETURN command.
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    healthRemaining = oPlayer.hp;
+    
+    FOREACH heart IN global.heartInstances THEN
+        heart.sprite_index = min(4, healthRemaining);
+        healthRemaining -= 4;
+        
+        IF (healthRemaining <= 0) THEN
+            BREAK;
+        END_IF
+        
+        YIELD THEN
+    END
+CO_END
+```
+
+Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by an `END_IF`. It is typically not required to use these particular commands. You should use these macros if the if-branch (or else-branch etc.) contains a coroutine command itself.
 
 ### `... ELSE <function> END_IF`
 
