@@ -135,6 +135,7 @@ var _generatorfunction = function()
 {
     __CoroutineFunction(function()
     {
+         //First line of code
          show_debug_message("What an incredible function.");
     
     //REPEAT
@@ -147,6 +148,7 @@ var _generatorfunction = function()
     });
     __CoroutineFunction(function()
     {
+        //Second line of code
         show_debug_message("Wow!");
     
     //END
