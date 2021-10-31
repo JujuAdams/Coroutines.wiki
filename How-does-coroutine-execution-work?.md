@@ -21,9 +21,14 @@ __CoroutineFunction(function()
 {
     show_debug_message("Six messages!");
     show_debug_message("(i=" + string(i) + ")");
-}
+});
 
 __CoroutineEndLoop();
+
+__CoroutineFunction(function()
+{
+    show_debug_message("Done!");
+});
 ```
 
 We call a sequence of function calls that adds instructions to a coroutine a "generator function". Note how the coroutine generator function requires a step to start the while-loop `__CoroutineWhile()` and another instruction to end the loop `__CoroutineEndLoop()`. This generator function is equivalent to the following standard GML:
@@ -35,6 +40,9 @@ while (i < 6)
     show_debug_message("Six messages!");
     show_debug_message("(i=" + string(i) + ")");
 }
+show_debug_message("Done!");
 ```
 
 It's obvious by comparing the generator function and its standard GML equivalent that the standard GML is much more compact! We solve this problem by extending what syntax can be used in GML - please see [[How do we extend GML?]] for more information.
+
+At any rate, coroutines are built using these generator function calls. All these functions are doing is pushing data into an instruction array, or changing which instruction array the data is being pushed into. We start off by writing data into the coroutine's root struct, but when we enter into the while-loop we instead start pushing data into the while-loop. After we end the while-loop we return to pushing instructions into the root struct's array again.
