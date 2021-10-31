@@ -60,7 +60,7 @@ function Example()
 }
 ```
 
-You can see that we're using macros to insert legitimate GML around the content of the coroutine. Let's take another step to tease apart the actual operations that are going on.
+You can see that we're using macros to insert legitimate GML around the content of the coroutine. Let's take another step to tease apart the actual operations that are going on. I'll rewrite things a little bit so that it's easier to see how the generator function is able to return a new coroutine root struct.
 
 ```GML
 function Example()
