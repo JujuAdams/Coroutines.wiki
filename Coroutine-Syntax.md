@@ -193,8 +193,9 @@ IF / ELSE / ELSE_IF / END_IF:
     the if-branch (or else-branch etc.) contains a YIELD or RETURN command.
 
 
+## Async Events
 
-
+### `ASYNC_AWAIT_* <function> THEN`
 
 AWAIT_ASYNC_HTTP:
 AWAIT_ASYNC_SOCIAL:
@@ -230,14 +231,16 @@ AWAIT_ASYNC_STEAM:
         THEN
         //Further operations
 
+&nbsp;
 
-ASYNC_COMPLETE:
+### `ASYNC_COMPLETE`
     Indicates that the async operation has completed and the coroutine should continue
     execution of code. If you do not execute this command inside your async code block
     then the async operation may hang indefinitely.
 
+&nbsp;
 
-TIMEOUT:
+### `TIMEOUT`
     Adds a timeout behaviour to an AWAIT_ASYNC_* command. By default, AWAIT_ASYNC_* commands
     have no timeout duration and it is possible for operations to hang forever. The TIMEOUT
     command macro is used to set a timeout duration to handle failed operations. The timeout
