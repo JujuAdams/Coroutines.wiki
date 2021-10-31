@@ -346,7 +346,7 @@ coroutineRootStruct = CO_BEGIN
             
             ASYNC_COMPLETE
         }
-    END
+    THEN
     
     show_debug_message("Leaderboard pull complete");
 CO_END
