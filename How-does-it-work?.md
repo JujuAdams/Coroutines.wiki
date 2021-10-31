@@ -115,6 +115,8 @@ Let's make our example a bit more complex. First up, let's introduce three more 
 
 ...and now the coroutine itself...
 
+***Please note** that the use of `REPEAT 5 THEN ... END` here is entirely unnecessary, `repeat(5) {}` would do fine. `REPEAT` (and `WHILE` / `IF` / `FOREACH`) are only **required** if the loop contains a `YIELD` command. We're using the coroutine version of the loop here as an example.*
+
 ```GML
 function Example()
 {
