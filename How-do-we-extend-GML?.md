@@ -1,6 +1,6 @@
-*Before proceeding, you might find it useful to read [[How does coroutine execution work?]]
+*Before proceeding, you might find it useful to read [[How does coroutine execution work?]]*
 
-A lot of the ideas that are used for this library are based on work by the inimitable [Katsaii](https://nuxiigit.github.io/) and [her macro hacking research](https://nuxiigit.github.io/content/blog/post/gml+syntax+extensions.html).*
+*A lot of the ideas that are used for this library are based on work by the inimitable [Katsaii](https://nuxiigit.github.io/) and [her macro hacking research](https://nuxiigit.github.io/content/blog/post/gml+syntax+extensions.html).*
 
 &nbsp;
 
