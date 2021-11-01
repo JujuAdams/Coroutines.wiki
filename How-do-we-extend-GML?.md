@@ -14,7 +14,7 @@ Macros are very powerful, however. Macros effectively insert whatever their valu
 
 We can then use `ON_DIRECTX` elsewhere in the codebase to execute different behaviour depending on whether the game is running on a DirectX platform (this is useful for fixing issues with UV coordinates). Here, the macro is being used an enclosed expression - it's entirely self-contained and can be dropped in wherever it's needed without further consideration.
 
-This library uses many macros, but most of the these macro are **not** self-contained. The macros in this library insert **incomplete** expressions into code. In order to produce valid, complete expressions the macro must be used together. This sounds like a problem initially, but it allows us to create a grammar that can express complicated structures.
+This library uses many macros, but most of the these macro are **not** self-contained. The macros in this library insert **incomplete** expressions into code. In order to produce valid, complete expressions the macros must be used together. This sounds like a problem initially, but it allows us to create a grammar that can express complicated structures.
 
 Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptually the most complicated but getting to grips with how they work explains how the rest of the custom syntax macros fit together.
 
