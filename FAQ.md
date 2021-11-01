@@ -12,7 +12,7 @@ I haven't tested it. Let me know what you find.
 
 ### Speaking of [YellowAfterlife](https://yellowafterlife.itch.io/), he also [implemented coroutines](https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23gmcr-magic) via GMEdit. How is this library different?
 
-Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introduced anonymous functions into GML. His is a very clever, technical solution that works around a lot of missing features in old versions of GM by emulating a virtual machine using lots (and lots) of arrays. Fortunately, GMS2.3 is a lot more flexible and this library takes full advantage of the new anonymous functions.
+Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introduced anonymous functions into GML. His is a very clever, technical solution that works around a lot of missing features in old versions of GM. Fortunately, GMS2.3 is a lot more flexible and this library takes full advantage of the new anonymous functions.
 
 &nbsp;
 
