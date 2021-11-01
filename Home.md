@@ -4,6 +4,8 @@
 
 &nbsp;
 
+- [[FAQ]]
+
 - [[Introduction to coroutines]]
 
 - [[How does coroutine execution work?]]
