@@ -10,6 +10,12 @@ I haven't tested it. Let me know what you find.
 
 &nbsp;
 
+### Speaking of [YellowAfterlife](https://yellowafterlife.itch.io/), he also [implemented coroutines](https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23gmcr-magic) for GMEdit. How is this library different?
+
+Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introduced anonymous functions into GML. His is a very clever, technical solution that works around a lot of missing features in old versions of GM. Fortunately, GMS2.3 is a lot more flexible and this library takes full advantage of that.
+
+&nbsp;
+
 ### How is this codebase licensed? Can I use it for commercial projects?
 
 [This library is released under the MIT license](https://github.com/JujuAdams/Coroutines/blob/master/LICENSE). This means you can use it for whatever purpose you want, including commercial projects. It'd mean a lot to me if you'd drop my name in your credits (Juju Adams) and/or say thanks, but you're under no obligation to do so.
