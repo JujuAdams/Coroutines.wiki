@@ -32,7 +32,7 @@ Please make a [bug report](https://github.com/JujuAdams/Coroutines/issues). Juju
 
 This library is built and maintained by [@jujuadams](https://twitter.com/jujuadams) who has a long history of tinkering with the inner workings of GameMaker. Juju's worked on a lot of [commercial GameMaker games](http://www.jujuadams.com/).
 
-A lot of the macros ideas are based on idea presented by [Katsaii](https://nuxiigit.github.io/) in her famous (infamous?) [macro hacking article](https://nuxiigit.github.io/content/blog/post/gml+syntax+extensions.html). @shdwcat also helped guide the direction the library should take before public release by offering some advice she learnt from writing her own coroutine system.
+A lot of the macros ideas are based on idea presented by [Katsaii](https://nuxiigit.github.io/) in her famous (infamous?) [macro hacking article](https://nuxiigit.github.io/content/blog/post/gml+syntax+extensions.html). [@shdwcat](https://github.com/shdwcat) also helped guide the direction the library should take before public release by offering some advice she learnt from writing her own coroutine system.
 
 &nbsp;
 
