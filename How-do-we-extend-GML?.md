@@ -19,16 +19,16 @@ This library uses many macros, but most of the these macro are **not** self-cont
 Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptually the most complicated but getting to grips with how they work explains how the rest of the custom syntax macros fit together.
 
 ```GML
-#macro CO_BEGIN                ((function(){__CoroutineFunction(function(){
-#macro CO_END                  });\
-                               if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");\
-                               array_resize(global.__coroutineStack, 0);\
-                               global.__coroutineNext.coroutineCreator=self;\
-                               global.__coroutineNext.__Execute();\
-                               var _result = global.__coroutineNext;\
-                               global.__coroutineNext = __CoroutineBegin();\
-                               return _result;\
-                               })())
+#macro CO_BEGIN  ((function(){__CoroutineFunction(function(){
+#macro CO_END    });\
+                 if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");\
+                 array_resize(global.__coroutineStack, 0);\
+                 global.__coroutineNext.coroutineCreator=self;\
+                 global.__coroutineNext.__Execute();\
+                 var _result = global.__coroutineNext;\
+                 global.__coroutineNext = __CoroutineBegin();\
+                 return _result;\
+                 })())
 ```
 
 This is pretty complicated code, and uses a multi-line macro which are often hard to read, so let's use this in context to make things easier.
