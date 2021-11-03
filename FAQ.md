@@ -4,18 +4,6 @@ Everything... in theory; I've only tested on Windows so far. It's all native GML
 
 &nbsp;
 
-### Do coroutines work with [GMLive](https://yellowafterlife.itch.io/gamemaker-live)?
-
-I haven't tested it. Let me know what you find.
-
-&nbsp;
-
-### Speaking of [YellowAfterlife](https://yellowafterlife.itch.io/), he also [implemented coroutines](https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23gmcr-magic) via GMEdit. How is this library different?
-
-Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introduced anonymous functions into GML. His is a very clever, technical solution that works around a lot of missing features in old versions of GM. Fortunately, GameMaker is a lot more flexible these days and this library takes full advantage of new features to implement coroutines.
-
-&nbsp;
-
 ### How is this codebase licensed? Can I use it for commercial projects?
 
 [This library is released under the MIT license](https://github.com/JujuAdams/Coroutines/blob/master/LICENSE). This means you can use it for whatever purpose you want, including commercial projects. It'd mean a lot to me if you'd drop my name in your credits (Juju Adams) and/or say thanks, but you're under no obligation to do so.
@@ -31,6 +19,24 @@ Great! Please make a [feature request](https://github.com/JujuAdams/Coroutines/i
 ### I found a bug, and it both scares and mildly annoys me. What is the best way to get the problem solved?
 
 Please make a [bug report](https://github.com/JujuAdams/Coroutines/issues). Juju checks GitHub every day and bug fixes usually go out a couple days after that. You can also grab me on the [Discord server](https://discord.gg/8krYCqr), but that's not a replacement for a nice clear bug report.
+
+&nbsp;
+
+### Help! I'm getting compile errors about async events.
+
+Due to GMS2.3.6 changing some constant names related to async events, versions of GameMaker older than v2.3.6 will not compile this library. You'll be able to fix this issue yourself by finding the old names in GM's documentation.
+
+&nbsp;
+
+### Do coroutines work with [GMLive](https://yellowafterlife.itch.io/gamemaker-live)?
+
+I haven't tested it. Let me know what you find.
+
+&nbsp;
+
+### Speaking of [YellowAfterlife](https://yellowafterlife.itch.io/), he also [implemented coroutines](https://github.com/YellowAfterlife/GMEdit/wiki/Using-%23gmcr-magic) via GMEdit. How is this library different?
+
+Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introduced anonymous functions into GML. His is a very clever, technical solution that works around a lot of missing features in old versions of GM. Fortunately, GameMaker is a lot more flexible these days and this library takes full advantage of new features to implement coroutines.
 
 &nbsp;
 
