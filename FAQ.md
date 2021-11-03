@@ -24,7 +24,7 @@ Vadim wrote his coroutine implementation long before GameMaker Studio 2.3 introd
 
 ### I think you're missing a useful feature and I'd like you to implement it!
 
-Great! Please make a [feature request](https://github.com/JujuAdams/Coroutines/issues). Feature requests make coroutines a more fun to use and gives me something to think about when I'm bored on public transport.
+Great! Please make a [feature request](https://github.com/JujuAdams/Coroutines/issues). Feature requests make coroutines more fun to use and gives me something to think about when I'm bored on public transport.
 
 &nbsp;
 
