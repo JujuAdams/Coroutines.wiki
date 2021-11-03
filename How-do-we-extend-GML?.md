@@ -20,18 +20,10 @@ Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptuall
 
 ```GML
 #macro CO_BEGIN  ((function(){__CoroutineFunction(function(){
-#macro CO_END    });\
-                 if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");\
-                 array_resize(global.__coroutineStack, 0);\
-                 global.__coroutineNext.coroutineCreator=self;\
-                 global.__coroutineNext.__Execute();\
-                 var _result = global.__coroutineNext;\
-                 global.__coroutineNext = __CoroutineBegin();\
-                 return _result;\
-                 })())
+#macro CO_END    });return __CoroutineEnd();})());
 ```
 
-This is pretty complicated code, and uses a multi-line macro which are often hard to read, so let's use this in context to make things easier.
+This is pretty complicated code, and uses a lot of nesting which is hard to read, so let's use this in context to make things easier.
 
 ```GML
 function Example()
@@ -54,15 +46,7 @@ function Example()
     show_debug_message("What an incredible function.");
     
     //CO_END
-    });
-    if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");
-    array_resize(global.__coroutineStack, 0);
-    global.__coroutineNext.coroutineCreator=self;
-    global.__coroutineNext.__Execute();
-    var _result = global.__coroutineNext;
-    global.__coroutineNext = __CoroutineBegin();
-    return _result;
-    })())
+    });return __CoroutineEnd();})());
 }
 ```
 
@@ -81,27 +65,8 @@ function Example()
             show_debug_message("What an incredible function.");
         });
         
-        //Check to make sure we've not got a hanging loop
-        if (array_length(global.__coroutineStack) != 1) __CoroutineError("Illegal stack size (", array_length(global.__coroutineStack), ")");
-        
-        //Clear out the stack for subsequent use
-        array_resize(global.__coroutineStack, 0);
-        
-        //Pass in the current scope to the scope of the coroutine root struct
-        global.__coroutineNext.coroutineCreator = self;
-        
-        //Start execution of the coroutine in
-        global.__coroutineNext.__Execute();
-        
-        //Store the coroutine root struct temporarily...
-        var _result = global.__coroutineNext;
-
-        //...because we're going to generate a brand new coroutine for use
-        //We do this because we want to be able to set coroutine parameters using CO_PARAMS before a CO_BEGIN
-        global.__coroutineNext = __CoroutineBegin();
-
         //Return the coroutine struct we just added the code to
-        return _result;
+        return __CoroutineEnd();
     });
     
     //Run the generator function and return its value (the coroutine root struct)
@@ -138,38 +103,45 @@ function Example()
 ...which unpacks to the following generator function:
 
 ```GML
-//CO_BEGIN
-var _generatorfunction = function()
+function Example()
 {
-    __CoroutineFunction(function()
+    //CO_BEGIN
+    var _generatorfunction = function()
     {
-         //First line of code
-         show_debug_message("What an incredible function.");
-    
-    //REPEAT
+        __CoroutineFunction(function()
+        {
+             //First line of code
+             show_debug_message("What an incredible function.");
+        
+        //REPEAT
+        });
+        __CoroutineRepeat(function()
+        {
+            return 5 // 5 comes from the number between REPEAT and THEN
+        
+        //THEN
+        });
+        __CoroutineFunction(function()
+        {
+            //Second line of code
+            show_debug_message("Wow!");
+        
+        //END
+        });
+        __CoroutineEndLoop();
+        __CoroutineFunction(function()
+        {
+        
+        //CO_END
+        });
+        
+        //Return the coroutine struct we just added the code to
+        return __CoroutineEnd();
     });
-    __CoroutineRepeat(function()
-    {
-        return 5 // 5 comes from the number between REPEAT and THEN
     
-    //THEN
-    });
-    __CoroutineFunction(function()
-    {
-        //Second line of code
-        show_debug_message("Wow!");
-    
-    //END
-    });
-    __CoroutineEndLoop();
-    __CoroutineFunction(function()
-    {
-    
-    //CO_END
-    });
-    
-    //(Do more CO_END stuff here)
-});
+    //Run the generator function and return its value (the coroutine root struct)
+    return _generatorFunction();
+}
 ```
 
 Note that the last function is empty. One of the quirks of this macro-based system is that this happens a lot!
