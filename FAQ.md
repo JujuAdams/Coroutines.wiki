@@ -24,7 +24,7 @@ Please make a [bug report](https://github.com/JujuAdams/Coroutines/issues). Juju
 
 ### Help! I'm getting compile errors about async events.
 
-Due to GMS2.3.6 changing some constant names related to async events, versions of GameMaker older than v2.3.6 will not compile this library. You'll be able to fix this issue yourself by finding the old names in GM's documentation.
+Due to GMS2.3.6 changing some constant names related to async events, versions of GameMaker older than v2.3.6 will not compile this library. You'll be able to fix this issue yourself by finding the old names in GM's documentation and slotting them in.
 
 &nbsp;
 
