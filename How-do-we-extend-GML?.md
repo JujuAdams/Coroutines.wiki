@@ -80,8 +80,8 @@ Let's make our example a bit more complex. First up, let's introduce three more 
 
 ```GML
 #macro REPEAT  });__CoroutineRepeat(function(){return 
-#macro THEN    });__CoroutineFunction(function(){
-#macro END     });__CoroutineEndLoop();__CoroutineFunction(function(){
+#macro THEN    });__CoroutineThen(function(){
+#macro END     });__CoroutineEndLoop(function(){
 ```
 
 ...and now the coroutine itself...
@@ -121,7 +121,7 @@ function Example()
         
         //THEN
         });
-        __CoroutineFunction(function()
+        __CoroutineThen(function()
         {
             //Second line of code
             show_debug_message("Wow!");
