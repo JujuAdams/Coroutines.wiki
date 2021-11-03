@@ -19,7 +19,7 @@ This library uses many macros, but most of the these macro are **not** self-cont
 Let's look at how `CO_BEGIN` and `CO_END` work. These two macros are conceptually the most complicated but getting to grips with how they work explains how the rest of the custom syntax macros fit together.
 
 ```GML
-#macro CO_BEGIN  ((function(){__CoroutineFunction(function(){
+#macro CO_BEGIN  ((function(){__CoroutineBegin(function(){
 #macro CO_END    });return __CoroutineEnd();})());
 ```
 
@@ -40,7 +40,7 @@ This expands out to:
 function Example()
 {
     // CO_BEGIN
-    return ((function(){__CoroutineFunction(function(){
+    return ((function(){__CoroutineBegin(function(){
     
     //The single line of code we put in the coroutine
     show_debug_message("What an incredible function.");
@@ -60,7 +60,7 @@ function Example()
         //Add some code for execution to a global coroutine root struct (global.__coroutineNext)
         //A global empty coroutine root struct is created on boot and is always available
         //We generate a new struct at the end of this generator function for use in the next coroutine
-        __CoroutineFunction(function()
+        __CoroutineBegin(function()
         {
             show_debug_message("What an incredible function.");
         });
@@ -108,7 +108,7 @@ function Example()
     //CO_BEGIN
     var _generatorfunction = function()
     {
-        __CoroutineFunction(function()
+        __CoroutineBegin(function()
         {
              //First line of code
              show_debug_message("What an incredible function.");
@@ -128,8 +128,7 @@ function Example()
         
         //END
         });
-        __CoroutineEndLoop();
-        __CoroutineFunction(function()
+        __CoroutineEndLoop(function()
         {
         
         //CO_END
