@@ -26,7 +26,7 @@ It's really easy to end up with two coroutines arguing over what the "correct" v
 
 ### Modify arrays/structs whilst iterating over them using `FOREACH...THEN`
 
-There's a note regarding this in the documentation for `FOREACH...THEN` but it bears re-stating: don't modify the data structure you're iterating over. It **is** going to break.
+There's a note regarding this in the documentation for `FOREACH...THEN` but it bears re-stating: don't modify the data structure you're iterating over. It **is** going to break. Use a `WHILE...THEN` loop for dynamic data structures.
 
 ### Overuse coroutines for very simple animations
 
