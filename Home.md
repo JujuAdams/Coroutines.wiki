@@ -12,6 +12,8 @@
 
 - [[How do we extend GML?]]
 
+- [[Configuration]]
+
 - [[Coroutine Syntax]]
 
 - [[Coroutine Methods]]
