@@ -10,6 +10,8 @@
 
 -----
 
+[[Configuration]]
+
 [[Coroutine Syntax]]
 
 [[Coroutine Methods]]
