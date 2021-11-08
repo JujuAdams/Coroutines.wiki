@@ -11,7 +11,7 @@ Whether to perform runtime syntax checking on coroutines. This carries a perform
 1. [Make a bug report!](https://github.com/JujuAdams/Coroutines/issues) The problem is likely fixable!
 2. Set this macro to `false`
 
-Additionally, runtime syntax checking carries a small performance penalty. If you feel like you need a little more speed, and once you've tested your game fully, you may want to set this macro to `false` to reclaim a little CPU time.
+Additionally, runtime syntax checking carries a small performance penalty when creating a coroutine. If you feel like you need a little more speed, and once you've tested your game fully, you may want to set this macro to `false` to reclaim a little CPU time.
 
 &nbsp;
 
