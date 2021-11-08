@@ -1,4 +1,4 @@
-### `.Get()`
+## `.Get()`
 
 **Returns**: Any type, a value that has been passed by `YIELD...THEN`, `RETURN...THEN`, or `PAUSE...THEN`
 
@@ -10,7 +10,17 @@ If no value has been returned from the coroutine then this method returns `undef
 
 &nbsp;
 
-### `.GetPaused()`
+## `.GetCreator()`
+
+**Returns**: An instance ID or a struct, the scope that the coroutine was created in
+
+|Name|Datatype|Purpose|
+|----|--------|-------|
+|None|        |       |
+
+&nbsp;
+
+## `.GetPaused()`
 
 **Returns**: Boolean, whether the coroutine was paused using the `PAUSE...THEN` command or the `.Pause()` method
 
@@ -20,7 +30,7 @@ If no value has been returned from the coroutine then this method returns `undef
 
 &nbsp;
 
-### `.Pause([returnValue])`
+## `.Pause([returnValue])`
 
 **Returns**: `undefined`
 
@@ -34,7 +44,7 @@ Pauses execution of the coroutine, allowing it to be resumed at some later point
 
 &nbsp;
 
-### `.Resume()`
+## `.Resume()`
 
 **Returns**: `undefined`
 
@@ -46,7 +56,7 @@ Resumes execution of the coroutine after it has been paused. If the coroutine wa
 
 &nbsp;
 
-### `.GetComplete()`
+## `.GetComplete()`
 
 **Returns**: Boolean, whether the coroutine has completed
 
@@ -64,7 +74,7 @@ In any case, the [`CO_ON_COMPLETE`](CO_ON_COMPLETE) completion code is executed.
 
 &nbsp;
 
-### `.Cancel()`
+## `.Cancel()`
 
 **Returns**: `undefined`
 
@@ -76,7 +86,7 @@ Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine
 
 &nbsp;
 
-### `.Restart()`
+## `.Restart()`
 
 **Returns**: `undefined`
 
@@ -87,3 +97,23 @@ Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine
 Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). This method can be called from within the coroutine to create infinitely looping code, which is useful for AI or procedural generation.
 
 **Please note that this method does not reset variables set in the coroutine.**
+
+&nbsp;
+
+## `.WeakReference(state)`
+
+**Returns**: `undefined`
+
+|Name   |Datatype|Purpose                                                                                         |
+|-------|--------|------------------------------------------------------------------------------------------------|
+|`state`|boolean |Whether this coroutine should hold a weak reference to its creator (if that creator is a struct)|
+
+&nbsp;
+
+## `.CancelWhenOrphaned(state)`
+
+**Returns**: `undefined`
+
+|Name   |Datatype|Purpose                                                                                                   |
+|-------|--------|----------------------------------------------------------------------------------------------------------|
+|`state`|boolean |Whether this coroutine should automatically cancel itself if its creator is destroyed or garbage collected|
