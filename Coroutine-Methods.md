@@ -117,3 +117,7 @@ Immediately halts execution of the coroutine and restarts code execution from th
 |Name   |Datatype|Purpose                                                                                                   |
 |-------|--------|----------------------------------------------------------------------------------------------------------|
 |`state`|boolean |Whether this coroutine should automatically cancel itself if its creator is destroyed or garbage collected|
+
+If a coroutine is cancelled due to its creator being destroyed or garbage collected, the `CO_ON_COMPLETE` code block will still be executed.
+
+**N.B.** A deactivated instance counts as a non-existent instance.
