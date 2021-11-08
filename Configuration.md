@@ -21,6 +21,8 @@ Additionally, runtime syntax checking carries a small performance penalty. If yo
 
 Controls the default cancellation behaviour for coroutines when their creator is destroyed or garbage collected. Whether or not a specific coroutines is cancelled when orphaned can also be controlled using the `.CancelWhenOrphaned()` method.
 
+**N.B.** A deactivated instance counts as a non-existent instance.
+
 &nbsp;
 
 ## `COROUTINES_DEFAULT_CREATOR_WEAK_REFERENCE`
