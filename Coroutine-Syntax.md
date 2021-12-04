@@ -262,7 +262,9 @@ CO_END
 3) instances of an object,
 4) or the `YIELD` output from a coroutine.
 
-When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given values from the struct. When iterating over instances of an object, the iterator variable is given instance references (the struct representation of an instance that you get from e.g. calling `self` in the scope of an instance). When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
+When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given values from the struct. When iterating over instances of an object, the iterator variable is given instance references (the struct representation of an instance that you get from e.g. calling `self` in the scope of an instance).
+
+When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
 
 **Please note that care should be taken not to modify an array or struct that you are iterating over.** The total number of iterations is calculated when the `FOREACH...THEN` loop begins and if the size of the array or struct changes then this may cause crashes and other errors.
 
