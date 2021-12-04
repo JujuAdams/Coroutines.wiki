@@ -25,8 +25,8 @@ The following are valid command macros used to define coroutines. Please remembe
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
   - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
-  - [`RACE ... END`](Coroutine-Syntax#race-end)
-  - [`SYNC ... END`](Coroutine-Syntax#sync-end)
+  - [`RACE <coroutine> ... END`](Coroutine-Syntax#race-coroutine-end)
+  - [`SYNC <coroutine> ... END`](Coroutine-Syntax#sync-coroutine-end)
 
 &nbsp;
 
@@ -518,7 +518,7 @@ CO_END
 
 &nbsp;
 
-### `RACE ... END`
+### `RACE <coroutine> ... END`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
@@ -546,7 +546,7 @@ CO_END
 
 &nbsp;
 
-### `SYNC ... END`
+### `SYNC <coroutine> ... END`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
