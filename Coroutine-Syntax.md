@@ -233,6 +233,7 @@ CO_END
 ```
     
 `WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE..END` loop is *required* only when the `while()` loop would otherwise contain a coroutine command.
+
 &nbsp;
 
 ### `FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`
