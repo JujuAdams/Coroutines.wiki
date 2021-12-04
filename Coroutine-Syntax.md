@@ -25,6 +25,8 @@ The following are valid command macros used to define coroutines. Please remembe
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
   - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
+  - [`RACE ... END`](Coroutine-Syntax#race-end)
+  - [`SYNC ... END`](Coroutine-Syntax#sync-end)
 
 &nbsp;
 
@@ -195,7 +197,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-Has no utility on its own. `END` is, however, necessary to terminate a `REPEAT`, `WHILE`, or `FOREACH` loop. It must not be used in other contexts.
+Has no utility on its own. `END` is, however, necessary to terminate a `REPEAT`, `WHILE`, or `FOREACH` loop. It should also be used to terminate a `RACE` or `SYNC` block. It must not be used in other contexts.
 
 &nbsp;
 
@@ -209,7 +211,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this macro in *all* cases to replace standard `repeat()` loops. The use of a `REPEAT..END` loop is *required* only when the `repeat()` loop would otherwise contain a coroutine command.
+Analogous to GameMaker's own `repeat()` loop. It is not necessary to use this macro in *all* cases to replace standard `repeat()` loops. The use of a `REPEAT...END` loop is *required* only when the `repeat()` loop would otherwise contain a coroutine command.
 
 &nbsp;
 
@@ -232,7 +234,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
     
-`WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE..END` loop is *required* only when the `while()` loop would otherwise contain a coroutine command.
+`WHILE` is analogous to GameMaker's own `while()` loop. It is not necessary to use this macro in *all* cases to replace standard `while()` loops. The use of a `WHILE...END` loop is *required* only when the `while()` loop would otherwise contain a coroutine command.
 
 &nbsp;
 
@@ -513,3 +515,59 @@ CO_END
 `DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
 
 **Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+### `RACE ... END`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    RACE
+        CO_BEGIN
+            DELAY 200 THEN
+            show_debug_message("First coroutine finished");
+        CO_END
+        
+        CO_BEGIN
+            DELAY 100 THEN
+            show_debug_message("Second coroutine finished");
+        CO_END
+    END
+    
+    show_debug_message("Race finished (second coroutine should finish first)");
+CO_END
+```
+
+`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
+
+**Please note** each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
+
+**Please note** that whilst a coroutine is waiting at a `RACE` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+### `SYNC ... END`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    SYNC
+        CO_BEGIN
+            DELAY 200 THEN
+            show_debug_message("First coroutine finished");
+        CO_END
+        
+        CO_BEGIN
+            DELAY 100 THEN
+            show_debug_message("Second coroutine finished");
+        CO_END
+    END
+    
+    show_debug_message("Sync finished (both coroutines should have finished)");
+CO_END
+```
+
+`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution.
+
+**Please note** each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
+
+**Please note** that whilst a coroutine is waiting at a `SYNC` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
