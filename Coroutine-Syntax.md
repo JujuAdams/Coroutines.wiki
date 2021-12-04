@@ -25,8 +25,8 @@ The following are valid command macros used to define coroutines. Please remembe
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
   - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
-  - [`RACE <coroutine> ... END`](Coroutine-Syntax#race-coroutine-end)
-  - [`SYNC <coroutine> ... END`](Coroutine-Syntax#sync-coroutine-end)
+  - [`RACE <coroutine> ... END`](Coroutine-Syntax#race-coroutine--end)
+  - [`SYNC <coroutine> ... END`](Coroutine-Syntax#sync-coroutine--end)
 
 &nbsp;
 
