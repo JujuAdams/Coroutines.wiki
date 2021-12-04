@@ -552,7 +552,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `RACE...END` block will be considered.
+`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `RACE...END` block will be considered for this behaviour and any previously created child coroutines will be disregarded for the purposes of `RACE` logic.
 
 Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
 
@@ -582,7 +582,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `RACE...END` block will be considered.
+`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `SYNC...END` block will be considered and any previously created child coroutines will be disregarded for the purposes of `SYNC` logic.
 
 Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
 
