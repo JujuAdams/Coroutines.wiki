@@ -46,6 +46,16 @@ CO_END
 
 Creating a coroutine will automatically add it to a global list of coroutines to be executed every frame. Once the coroutine has [completed](Coroutine-Methods#getcomplete) it will be removed from global execution and will be available for memory collection. Of course, if you're maintaining a reference to the coroutine beyond its completion then it will not be garbage collected until the reference you hold has also been discarded.
 
+```GML
+coroutineRootStruct = CO_BEGIN
+    show_debug_message("This is an example parent coroutine.");
+    
+    CO_BEGIN
+        show_debug_message("This is an example child coroutine.");
+    CO_END
+CO_END
+```
+
 Coroutine definitions can be nested inside each other so that one coroutine parent can create additional coroutine children. As previously stated, coroutines are typically placed into a global list. As such, child coroutines created inside a parent coroutine will continue executing regardless of whether the parent coroutine was paused, cancelled, or otherwise interacted with. Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
 
 Child coroutines, if any are created, do not block execution of the parent coroutine - if you'd like child coroutines to block their parent coroutine's execution, please use the `RACE` or `SYNC` commands (or create your own functionality using `AWAIT`).
