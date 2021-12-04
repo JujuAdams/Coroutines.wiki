@@ -263,7 +263,9 @@ CO_END
 3) instances of an object,
 4) or the `YIELD` output from a coroutine.
 
-When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given values from the struct. When iterating over instances of an object, the iterator variable is given instance references (the struct representation of an instance that you get from e.g. calling `self` in the scope of an instance).
+When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given values from the struct; to iterate over struct keys please use [`variable_struct_get_names()`](https://manual.yoyogames.com/GameMaker_Language/GML_Reference/Variable_Functions/variable_struct_get_names.htm).
+
+When iterating over instances of an object, the iterator variable is given instance references (the struct representation of an instance that you get from e.g. calling `self` in the scope of an instance). **Please note** that `FOREACH` loops behave differently to GameMaker's native `with()` loops: the scope of code inside the `FOREACH` loop does not change.
 
 When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
 
