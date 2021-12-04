@@ -15,6 +15,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`WHILE <condition> THEN <function> END`](Coroutine-Syntax#while-condition-then-function-end)
   - [`FOREACH <iteratorVariable> IN <iterableData> THEN <function> END`](Coroutine-Syntax#foreach-iteratorvariable-in-iterabledata-then-function-end)
   - [`BREAK`](Coroutine-Syntax#break)
+  - [`CONTINUE`](Coroutine-Syntax#continue)
 - Branching
   - [`IF`, `ELSE`, `ELSE_IF`, and `END_IF`](Coroutine-Syntax#if-condition-then-function-end_if-and-else-and-else_if)
 - Async Events
@@ -258,9 +259,10 @@ CO_END
 `FOREACH...THEN` loops are a convience feature that iterates over either
 1) an array,
 2) a struct,
-3) or the `YIELD` output from a coroutine.
+3) instances of an object,
+4) or the `YIELD` output from a coroutine.
 
-When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given keys from the struct. To extract values from the struct you will need to read the value out of the struct inside the loop. When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
+When iterating over an array, the iterator variable is given values from the array itself. When iterating over a struct, the iterator variable is given values from the struct. When iterating over instances of an object, the iterator variable is given instance references (the struct representation of an instance that you get from e.g. calling `self` in the scope of an instance). When iterating over the output from a coroutine, the `YIELD` value is assigned to the iterator variable. The `FOREACH...THEN` loop will terminate when the iterable coroutine [completes](Coroutine-Methods#getcomplete).
 
 **Please note that care should be taken not to modify an array or struct that you are iterating over.** The total number of iterations is calculated when the `FOREACH...THEN` loop begins and if the size of the array or struct changes then this may cause crashes and other errors.
 
@@ -282,6 +284,23 @@ CO_END
 Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, `WHILE...THEN`, or `FOREACH...THEN` loop immediately without executing the rest of the code in the loop. The remainder of the code in the coroutine will execute as normal.
 
 **Please note** that the standard GML `break` command will not work on coroutine loops.
+
+&nbsp;
+
+### `CONTINUE`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    FOREACH enemy IN objEnemy THEN
+        IF point_distance(oPlayer.x, oPlayer.y, enemy.x, enemy.y) > 100 THEN CONTINUE END_IF
+        enemy.vspeed -= 4;
+    END
+CO_END
+```
+
+Analogous to GameMaker's own `continue` command. Forces a coroutine loop (either a `REPEAT...THEN`, `WHILE...THEN`, or `FOREACH...THEN` loop) to immediately proceed to the next iteration without executing the rest of the code in the loop.
+
+**Please note** that the standard GML `continue` command will not work on coroutine loops.
 
 &nbsp;
 
