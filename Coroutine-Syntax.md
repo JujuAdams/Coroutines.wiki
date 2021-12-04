@@ -292,7 +292,10 @@ Analogous to GameMaker's own `break` command. Escapes either a `REPEAT...THEN`, 
 ```GML
 coroutineRootStruct = CO_BEGIN
     FOREACH enemy IN objEnemy THEN
-        IF point_distance(oPlayer.x, oPlayer.y, enemy.x, enemy.y) > 100 THEN CONTINUE END_IF
+        IF point_distance(oPlayer.x, oPlayer.y, enemy.x, enemy.y) > 100 THEN
+            CONTINUE
+        END_IF
+        
         enemy.vspeed -= 4;
     END
 CO_END
