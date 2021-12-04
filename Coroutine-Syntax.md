@@ -46,6 +46,8 @@ CO_END
 
 Creating a coroutine will automatically add it to a global list of coroutines to be executed every frame. Once the coroutine has [completed](Coroutine-Methods#getcomplete) it will be removed from global execution and will be available for memory collection. Of course, if you're maintaining a reference to the coroutine beyond its completion then it will not be garbage collected until the reference you hold has also been discarded.
 
+Coroutine definitions can be nested inside each other so that one coroutine parent can create additional coroutine children. As previously stated, coroutines are typically placed into a global list. As such, child coroutines created inside a parent coroutine will continue executing regardless of whether the parent coroutine was paused, cancelled, or otherwise interacted with. Child coroutines do not block execution of the parent coroutine - if you'd like child coroutines to block their parent coroutine's execution, please use the `RACE` or `SYNC` commands (or create your own functionality using `AWAIT`).
+
 &nbsp;
 
 ### `THEN`
@@ -538,7 +540,9 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
+`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `RACE...END` block will be considered.
+
+All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
 
 **Please note** each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
 
@@ -566,7 +570,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution.
+`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `RACE...END` block will be considered.
 
 **Please note** each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
 
