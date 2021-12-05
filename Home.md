@@ -1,6 +1,6 @@
 <h1 align="center">Coroutines</h1>
 
-<p align="center">Asynchronous execution in GML for GameMaker Studio 2.3.6+ by <b>@jujuadams</b></p>
+<p align="center">Asynchronous execution in GML for GameMaker Studio 2.3.6 and above by <b>@jujuadams</b></p>
 
 &nbsp;
 
