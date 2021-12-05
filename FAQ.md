@@ -1,6 +1,6 @@
 ### What platforms do coroutines work on?
 
-Everything... in theory; I've only tested on Windows so far. It's all native GML so it should work out of the box. You might run into edge cases on platforms that I don't regularly test; please [report any bugs](https://github.com/JujuAdams/Coroutines/issues) if and when you find them.
+Everything apart from HTML5. I've only tested on Windows so far. It's all native GML so it should work out of the box. You might run into edge cases on platforms that I don't regularly test; please [report any bugs](https://github.com/JujuAdams/Coroutines/issues) if and when you find them.
 
 &nbsp;
 
