@@ -21,12 +21,12 @@ The following are valid command macros used to define coroutines. Please remembe
 - Async Events
   - [`ASYNC_AWAIT_* <function> THEN`](Coroutine-Syntax#async_await_-function-then)
   - [`ASYNC_COMPLETE`](Coroutine-Syntax#async_complete)
-  - [`ASYNC_AWAIT_* <function> TIMEOUT <duration> THEN`](Coroutine-Syntax#async_await_-function-timeout-duration-then)
+  - [`ASYNC_AWAIT_* <function> ASYNC_TIMEOUT <duration> THEN`](Coroutine-Syntax#async_await_-function-async_timeout-duration-then)
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
   - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
-  - [`RACE <coroutine> ... END`](Coroutine-Syntax#race-coroutine--end)
-  - [`SYNC <coroutine> ... END`](Coroutine-Syntax#sync-coroutine--end)
+  - [`AWAIT_FIRST <coroutine> ... END`](Coroutine-Syntax#await_first-coroutine--end)
+  - [`AWAIT_ALL <coroutine> ... END`](Coroutine-Syntax#await_all-coroutine--end)
 
 &nbsp;
 
@@ -401,7 +401,7 @@ The standard GML function located between `ASYNC_AWAIT_*` and `THEN` is executed
     
 The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine macros (with the exception of `ASYNC_COMPLETE`). This is because `async_load` will often contain volatile data will not persistent beyond the end of the async event. If you'd like to perform extensive operations on data that's returned by an async event, you should make a copy of it and then process that data outside of the `AWAIT_ASYNC_*` code block.
     
-`AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` is negative.
+`AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `ASYNC_TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` is negative.
     
 The following async await commands are supported:
 - `AWAIT_ASYNC_HTTP`
@@ -468,13 +468,13 @@ coroutineRootStruct = CO_BEGIN
                 ASYNC_COMPLETE
             }
         }
-    TIMEOUT 6000 THEN //Wait 6 seconds before timing out (6000 milliseconds)
+    ASYNC_TIMEOUT 6000 THEN //Wait 6 seconds before timing out (6000 milliseconds)
 
     show_debug_message("HTTP GET complete");
 CO_END
 ```
 
-Async operations, especially those to servers, often run into issues and requests time out. `TIMEOUT...THEN` adds a timeout behaviour to an `AWAIT_ASYNC_*` command to handle cases where unreported failure is possible. By default, `AWAIT_ASYNC_*` commands have no timeout duration and it is possible for operations to hang forever. The timeout duration (the number between `TIMEOUT` and `THEN`) is measured in milliseconds.
+Async operations, especially those to servers, often run into issues and requests time out. `ASYNC_TIMEOUT...THEN` adds a timeout behaviour to an `AWAIT_ASYNC_*` command to handle cases where unreported failure is possible. By default, `AWAIT_ASYNC_*` commands have no timeout duration and it is possible for operations to hang forever. The timeout duration (the number between `ASYNC_TIMEOUT` and `THEN`) is measured in milliseconds.
     
 When async code is executed but the operation has timed out, `async_load` will be set to a negative number. You should always write behaviour into your `ASYNC_AWAIT_*` blocks to handle cases where `async_load` is a negative number to avoid unexpected problems.
 
@@ -532,11 +532,11 @@ CO_END
 
 &nbsp;
 
-### `RACE <coroutine> ... END`
+### `AWAIT_FIRST <coroutine> ... END`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    RACE
+    AWAIT_FIRST
         CO_BEGIN
             DELAY 200 THEN
             show_debug_message("First coroutine finished");
@@ -552,21 +552,21 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`RACE` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `RACE...END` block will be considered for this behaviour and any previously created child coroutines will be disregarded for the purposes of `RACE` logic.
+`AWAIT_FIRST` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `AWAIT_FIRST...END` block will be considered for this behaviour and any previously created child coroutines will be disregarded for the purposes of `AWAIT_FIRST` logic.
 
 Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
 
-**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `RACE...END` block.
+**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_FIRST...END` block.
 
-**Please note** that whilst a coroutine is waiting at a `RACE` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+**Please note** that whilst a coroutine is waiting at a `AWAIT_FIRST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
 
 &nbsp;
 
-### `SYNC <coroutine> ... END`
+### `AWAIT_ALL <coroutine> ... END`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    SYNC
+    AWAIT_ALL
         CO_BEGIN
             DELAY 200 THEN
             show_debug_message("First coroutine finished");
@@ -582,10 +582,10 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`SYNC` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `SYNC...END` block will be considered and any previously created child coroutines will be disregarded for the purposes of `SYNC` logic.
+`AWAIT_ALL` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `AWAIT_ALL...END` block will be considered and any previously created child coroutines will be disregarded for the purposes of `AWAIT_ALL` logic.
 
 Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
 
-**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `SYNC...END` block.
+**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_ALL...END` block.
 
-**Please note** that whilst a coroutine is waiting at a `SYNC` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+**Please note** that whilst a coroutine is waiting at a `AWAIT_ALL` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
