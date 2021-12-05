@@ -441,7 +441,7 @@ CO_END
 
 &nbsp;
 
-### `ASYNC_AWAIT_* <function> AWAIT_FIRST <duration> THEN`
+### `ASYNC_AWAIT_* <function> ASYNC_TIMEOUT <duration> THEN`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
