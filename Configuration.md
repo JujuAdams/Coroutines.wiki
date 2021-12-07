@@ -15,6 +15,14 @@ Additionally, runtime syntax checking carries a small performance penalty when c
 
 &nbsp;
 
+## `COROUTINES_DELAY_REALTIME`
+
+**Expected values:** Boolean, `true` or `false`
+
+Set this macro to `true` to measure `DELAY` command durations in milliseconds. If you need per-frame accuracy then set this this macro to `false`.
+
+&nbsp;
+
 ## `COROUTINES_DEFAULT_CANCEL_WHEN_ORPHANED`
 
 **Expected values:** Boolean, `true` or `false`
