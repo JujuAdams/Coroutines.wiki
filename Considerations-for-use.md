@@ -12,7 +12,7 @@ As with any library, there are some nuances to bear in mind. Coroutines, due to 
 
 It's easy to accidentally forget a `THEN` should come after a `YIELD`, and an `END` should match a `WHILE`. Whenever you type out two-part commands always finish writing the entire structure before filling in the details (inner function, condition etc). This will ensure you never introduce facepalm-worthy glitches into your code due to incorrect syntax.
 
-### Add `TIMEOUT` to everything that talks to a server
+### Add `ASYNC_TIMEOUT` to everything that talks to a server
 
 Whilst it's easier to assume that HTTP and TCP/UDP packets are going to time out by themselves, you're often not in control of the parameters of timeout behaviours. Additionally, occasionally connections _won't_ timeout in a useful or controllable way and you'll need to implement your own anyway. Add custom timeouts where you can - it's a core feature for `ASYNC_AWAIT_*` commands for a reason.
 
