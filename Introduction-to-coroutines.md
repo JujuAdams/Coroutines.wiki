@@ -83,4 +83,4 @@ Finally, we have the unusual command `YIELD`. This function is at the heart of c
 
 &nbsp;
 
-And making cutscenes easier to deal with is only the start: coroutines can be used for UI animation, complex networking protocols, REST API and OAuth flows, multi-stage visual effects, asynchronous save/load (required for console development), and more still. They're fantastically useful, and now they're in GameMaker.
+Making cutscenes easier to deal with is only the start: coroutines can be used for UI animation, complex networking protocols, REST API and OAuth flows, multi-stage visual effects, asynchronous save/load (required for console development), and more still. They're fantastically useful, and now they're in GameMaker.
