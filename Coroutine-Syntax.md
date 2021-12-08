@@ -361,14 +361,14 @@ Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by 
 
 ## Async Events
 
-### `ASYNC_AWAIT_* <function> THEN`
+### `AWAIT_ASYNC_* <function> THEN`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
     show_debug_message("Starting leaderboard pull");
     handle = steam_download_scores("Game Scores", 1, 10);
     
-    ASYNC_AWAIT_STEAM
+    AWAIT_ASYNC_STEAM
         if (async_load < 0)
         {
             show_debug_message("Leaderboard request timed out");
@@ -395,9 +395,9 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`ASYNC_AWAIT_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `ASYNC_AWAIT_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered.
+`AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `ASYNC_AWAIT_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered.
 
-The standard GML function located between `ASYNC_AWAIT_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
+The standard GML function located between `AWAIT_ASYNC_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
     
 The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine macros (with the exception of `ASYNC_COMPLETE`). This is because `async_load` will often contain volatile data will not persistent beyond the end of the async event. If you'd like to perform extensive operations on data that's returned by an async event, you should make a copy of it and then process that data outside of the `AWAIT_ASYNC_*` code block.
     
@@ -423,7 +423,7 @@ coroutineRootStruct = CO_BEGIN
     handle = get_string_async("Please enter your name", "Juju Adams");
     result = "";    
 
-    ASYNC_AWAIT_DIALOG
+    AWAIT_ASYNC_DIALOG
         if (async_load[? "id"] == handle)
         {
             if (async_load[? "status"]) result = async_load[? "string"];
@@ -435,20 +435,20 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`ASYNC_COMPLETE` is an essential component of the `ASYNC_AWAIT_*` command. It indicates that the async operation has completed and the coroutine should continue execution of code. If you do not call `ASYNC_COMPLETE` inside your async code block then the async operation may hang indefinitely.
+`ASYNC_COMPLETE` is an essential component of the `AWAIT_ASYNC_*` command. It indicates that the async operation has completed and the coroutine should continue execution of code. If you do not call `ASYNC_COMPLETE` inside your async code block then the async operation may hang indefinitely.
 
-**Please note** that `ASYNC_COMPLETE` should not be called outside of `ASYNC_AWAIT_*` code blocks otherwise you will see unpredictable behaviour.
+**Please note** that `ASYNC_COMPLETE` should not be called outside of `AWAIT_ASYNC_*` code blocks otherwise you will see unpredictable behaviour.
 
 &nbsp;
 
-### `ASYNC_AWAIT_* <function> ASYNC_TIMEOUT <duration> THEN`
+### `AWAIT_ASYNC_* <function> ASYNC_TIMEOUT <duration> THEN`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
     show_debug_message("HTTP GET started");
     handle = http_get("https://www.jujuadams.com/");
 
-    ASYNC_AWAIT_HTTP
+    AWAIT_ASYNC_HTTP
         if (async_load < 0) //Handle the timeout case
         {
             show_debug_message("HTTP GET timed out");
@@ -476,7 +476,7 @@ CO_END
 
 Async operations, especially those to servers, often run into issues and requests time out. `ASYNC_TIMEOUT...THEN` adds a timeout behaviour to an `AWAIT_ASYNC_*` command to handle cases where unreported failure is possible. By default, `AWAIT_ASYNC_*` commands have no timeout duration and it is possible for operations to hang forever. The timeout duration (the number between `ASYNC_TIMEOUT` and `THEN`) is measured in milliseconds.
     
-When async code is executed but the operation has timed out, `async_load` will be set to a negative number. You should always write behaviour into your `ASYNC_AWAIT_*` blocks to handle cases where `async_load` is a negative number to avoid unexpected problems.
+When async code is executed but the operation has timed out, `async_load` will be set to a negative number. You should always write behaviour into your `AWAIT_ASYNC_*` blocks to handle cases where `async_load` is a negative number to avoid unexpected problems.
 
 &nbsp;
 
