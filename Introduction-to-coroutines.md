@@ -8,7 +8,7 @@ Asynchronous functions operate differently. Asynchronous functions **don't** hav
 
 This library allows you to write pauseable functions in GameMaker. These pauseable functions are called "coroutines": a block of code that can be paused in the middle of execution and resumed later.
 
-Many languages natively support writing asynchronous code, either as a core language feature, or a library that enables asynchronous execution. GML is the latter. As a result, it is necessary to develop our own system that emulates the features and behaviours of languages that do support ansynchronous functions. [Building corountines from pure functions](How-does-coroutine-execution-work%3F) is clumsy and hard to follow so this library [extends the syntax of GML](Coroutines/wiki/Coroutine-Syntax) so that we can describe coroutines in a more elegant way.
+Many languages natively support writing asynchronous code, either as a core language feature, or a library that enables asynchronous execution. GML is the latter. As a result, it is necessary to develop our own system that emulates the features and behaviours of languages that do support asynchronous functions. [Building corountines from pure functions](How-does-coroutine-execution-work%3F) is clumsy and hard to follow so this library [extends the syntax of GML](Coroutines/wiki/Coroutine-Syntax) so that we can describe coroutines in a more elegant way.
 
 &nbsp;
 
