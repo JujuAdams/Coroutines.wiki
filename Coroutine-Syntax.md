@@ -18,15 +18,15 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`CONTINUE`](Coroutine-Syntax#continue)
 - Branching
   - [`IF`, `ELSE`, `ELSE_IF`, and `END_IF`](Coroutine-Syntax#if-condition-then-function-end_if-and-else-and-else_if)
-- Async Events
-  - [`ASYNC_AWAIT_* <function> THEN`](Coroutine-Syntax#async_await_-function-then)
-  - [`ASYNC_COMPLETE`](Coroutine-Syntax#async_complete)
-  - [`ASYNC_AWAIT_* <function> ASYNC_TIMEOUT <duration> THEN`](Coroutine-Syntax#async_await_-function-async_timeout-duration-then)
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
-  - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
   - [`AWAIT_FIRST <coroutine> ... END`](Coroutine-Syntax#await_first-coroutine--end)
   - [`AWAIT_ALL <coroutine> ... END`](Coroutine-Syntax#await_all-coroutine--end)
+  - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
+- Async Events
+  - [`AWAIT_ASYNC_* <function> THEN`](Coroutine-Syntax#await_async_-function-then)
+  - [`ASYNC_COMPLETE`](Coroutine-Syntax#async_complete)
+  - [`AWAIT_ASYNC_* <function> ASYNC_TIMEOUT <duration> THEN`](Coroutine-Syntax#await_async_-function-async_timeout-duration-then)
 
 &nbsp;
 
@@ -395,7 +395,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `ASYNC_AWAIT_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered.
+`AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `AWAIT_ASYNC_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered.
 
 The standard GML function located between `AWAIT_ASYNC_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
     
