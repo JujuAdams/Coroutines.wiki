@@ -359,6 +359,120 @@ Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by 
 
 &nbsp;
 
+## Helpers
+
+### `AWAIT <condition> THEN`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
+    fireball.hspeed = -5;
+    
+    //Wait until the fireball has risen above the player by 30 pixels
+    AWAIT fireball.y <= fireball.ystart - 30 THEN
+    
+    //Then shoot the fireball at the nearest enemy!
+    nearest = instance_nearest(fireball.x, fireball.ystart, oEnemy);
+    fireball.direction = point_direction(fireball.x, fireball.y, nearest.x, nearest.y);
+    fireball.speed = 11;
+CO_END
+```
+
+`AWAIT` is a convenience behaviour that will check its condition before continuing with code execution. If the condition returns `true` then execution will continue immediately. However, if the condition returns `false` then the coroutine will temporarily stop execution until the next frame (much like `YIELD...THEN`, albeit `AWAIT` will yield with a value of `undefined`).
+
+**Please note** that whilst a coroutine is waiting at an `AWAIT` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+### `AWAIT_FIRST <coroutine> ... END`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    AWAIT_FIRST
+        CO_BEGIN
+            DELAY 200 THEN
+            show_debug_message("First coroutine finished");
+        CO_END
+        
+        CO_BEGIN
+            DELAY 100 THEN
+            show_debug_message("Second coroutine finished");
+        CO_END
+    END
+    
+    show_debug_message("Race finished (second coroutine should finish first)");
+CO_END
+```
+
+`AWAIT_FIRST` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `AWAIT_FIRST...END` block will be considered for this behaviour and any previously created child coroutines will be disregarded for the purposes of `AWAIT_FIRST` logic.
+
+Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
+
+**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_FIRST...END` block.
+
+**Please note** that whilst a coroutine is waiting at a `AWAIT_FIRST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+### `AWAIT_ALL <coroutine> ... END`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    AWAIT_ALL
+        CO_BEGIN
+            DELAY 200 THEN
+            show_debug_message("First coroutine finished");
+        CO_END
+        
+        CO_BEGIN
+            DELAY 100 THEN
+            show_debug_message("Second coroutine finished");
+        CO_END
+    END
+    
+    show_debug_message("Sync finished (both coroutines should have finished)");
+CO_END
+```
+
+`AWAIT_ALL` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `AWAIT_ALL...END` block will be considered and any previously created child coroutines will be disregarded for the purposes of `AWAIT_ALL` logic.
+
+Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
+
+**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_ALL...END` block.
+
+**Please note** that whilst a coroutine is waiting at a `AWAIT_ALL` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+### `DELAY <expression> THEN`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    WHILE instance_exists(oRainbow) THEN
+        oRainbow.image_blend = c_red;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_orange;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_yellow;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_lime;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_aqua;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_purple;
+        DELAY 500 THEN
+    END
+CO_END
+```
+
+`DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
+
+**Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
+&nbsp;
+
 ## Async Events
 
 ### `AWAIT_ASYNC_* <function> THEN`
@@ -477,115 +591,3 @@ CO_END
 Async operations, especially those to servers, often run into issues and requests time out. `ASYNC_TIMEOUT...THEN` adds a timeout behaviour to an `AWAIT_ASYNC_*` command to handle cases where unreported failure is possible. By default, `AWAIT_ASYNC_*` commands have no timeout duration and it is possible for operations to hang forever. The timeout duration (the number between `ASYNC_TIMEOUT` and `THEN`) is measured in milliseconds.
     
 When async code is executed but the operation has timed out, `async_load` will be set to a negative number. You should always write behaviour into your `AWAIT_ASYNC_*` blocks to handle cases where `async_load` is a negative number to avoid unexpected problems.
-
-&nbsp;
-
-## Helpers
-
-### `AWAIT <condition> THEN`
-
-```GML
-coroutineRootStruct = CO_BEGIN
-    fireball = instance_create_depth(oPlayer.x, oPlayer.y, 0, oFireball);
-    fireball.hspeed = -5;
-    
-    //Wait until the fireball has risen above the player by 30 pixels
-    AWAIT fireball.y <= fireball.ystart - 30 THEN
-    
-    //Then shoot the fireball at the nearest enemy!
-    nearest = instance_nearest(fireball.x, fireball.ystart, oEnemy);
-    fireball.direction = point_direction(fireball.x, fireball.y, nearest.x, nearest.y);
-    fireball.speed = 11;
-CO_END
-```
-
-`AWAIT` is a convenience behaviour that will check its condition before continuing with code execution. If the condition returns `true` then execution will continue immediately. However, if the condition returns `false` then the coroutine will temporarily stop execution until the next frame (much like `YIELD...THEN`, albeit `AWAIT` will yield with a value of `undefined`).
-
-**Please note** that whilst a coroutine is waiting at an `AWAIT` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
-
-&nbsp;
-
-### `DELAY <expression> THEN`
-
-```GML
-coroutineRootStruct = CO_BEGIN
-    WHILE instance_exists(oRainbow) THEN
-        oRainbow.image_blend = c_red;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_orange;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_yellow;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_lime;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_aqua;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_purple;
-        DELAY 500 THEN
-    END
-CO_END
-```
-
-`DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
-
-**Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
-
-&nbsp;
-
-### `AWAIT_FIRST <coroutine> ... END`
-
-```GML
-coroutineRootStruct = CO_BEGIN
-    AWAIT_FIRST
-        CO_BEGIN
-            DELAY 200 THEN
-            show_debug_message("First coroutine finished");
-        CO_END
-        
-        CO_BEGIN
-            DELAY 100 THEN
-            show_debug_message("Second coroutine finished");
-        CO_END
-    END
-    
-    show_debug_message("Race finished (second coroutine should finish first)");
-CO_END
-```
-
-`AWAIT_FIRST` allows for a parent coroutine to temporarily halt execution until **one** of the defined child coroutines has finished. Execution in the parent coroutine will continue once any of the child coroutines has completed execution; the remaining unfinished child coroutines will immediately be cancelled. Only coroutines defined inside the `AWAIT_FIRST...END` block will be considered for this behaviour and any previously created child coroutines will be disregarded for the purposes of `AWAIT_FIRST` logic.
-
-Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other. All coroutines will execute `CO_ON_COMPLETE` functions regardless of whether that coroutine was the first one to end.
-
-**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_FIRST...END` block.
-
-**Please note** that whilst a coroutine is waiting at a `AWAIT_FIRST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
-
-&nbsp;
-
-### `AWAIT_ALL <coroutine> ... END`
-
-```GML
-coroutineRootStruct = CO_BEGIN
-    AWAIT_ALL
-        CO_BEGIN
-            DELAY 200 THEN
-            show_debug_message("First coroutine finished");
-        CO_END
-        
-        CO_BEGIN
-            DELAY 100 THEN
-            show_debug_message("Second coroutine finished");
-        CO_END
-    END
-    
-    show_debug_message("Sync finished (both coroutines should have finished)");
-CO_END
-```
-
-`AWAIT_ALL` allows for a parent coroutine to temporarily halt execution until **all** of the defined child coroutines have finished. Execution in the parent coroutine will continue once all of the child coroutines have completed execution. Only coroutines defined inside the `AWAIT_ALL...END` block will be considered and any previously created child coroutines will be disregarded for the purposes of `AWAIT_ALL` logic.
-
-Each child coroutine exists in its own scope such that variables inside each child coroutine are unique to that coroutine. Parent and child coroutines do not share variables, nor do child coroutines share variables with each other.
-
-**Please note** Unlike normal child coroutines, pausing or cancelling the parent coroutine will pause or cancel child coroutines created inside a `AWAIT_ALL...END` block.
-
-**Please note** that whilst a coroutine is waiting at a `AWAIT_ALL` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
