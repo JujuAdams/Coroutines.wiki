@@ -153,7 +153,15 @@ CO_END
 draw_self();
 ```
 
-It is useful, from time to time, to have a coroutine interact directly with an instance's (or struct's) state directly. `CO_PARAMS` and `.GetCreator()` are provided to help smooth interaction between a coroutine and other data containters in your game, but calling code in a specific scope can be advantageous.
+It is useful, from time to time, to have a coroutine interact directly with an instance's (or struct's) state directly. `CO_PARAMS` and `.GetCreator()` are provided to help smooth interaction between a coroutine and other data containers in your game, but calling code in a specific scope can be advantageous.
+
+When a coroutine is generated, all code between each command is collected together in a native GameMaker function. The scope of this function, by default, is forced to be the root coroutine struct. This ensures instance variables are always created and modified in an isolated environment. However, this separtaion can be inconvenient. `CO_SCOPE` changes the default behaviour (scoping to the coroutine struct) and instead scopes function execution to an instance or struct of your choosing.
+
+The coroutine struct is still generated, however, and will exist as an endpoint to call coroutine methods. All coroutine methods are still accessible when forcing the scope of a coroutine by directly referencing the coroutine struct returned by `CO_BEGIN`.
+
+`CO_SCOPE` applies to the next coroutine definition, and the next definition only. When `CO_END` is called, `CO_SCOPE` will be reset to the default behaviour (scoping to the root coroutine struct). In this regard, `CO_SCOPE` is similar to `CO_PARAMS`.
+
+**Please note** that by using `CO_SCOPE` it is very easy to create race conditions where two coroutines fight to set the same value for an instance. This can lead to unpleasant and tricky bugs to fix.
 
 &nbsp;
 
