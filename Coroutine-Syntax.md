@@ -157,7 +157,7 @@ It is useful, from time to time, to have a coroutine interact directly with an i
 
 When a coroutine is generated, all code between each command is collected together in a native GameMaker function. The scope of this function, by default, is forced to be the root coroutine struct. This ensures instance variables are always created and modified in an isolated environment. Whilst this is substantially safer than alternatives, it can also be inconvenient. `CO_SCOPE` overrides the default behaviour (scoping to the coroutine struct) such that functions are scoped to an instance or struct of your choosing.
 
-The coroutine struct is still generated, however, and will exist as an endpoint to call coroutine methods. All coroutine methods are still accessible when forcing the scope of a coroutine by directly referencing the coroutine struct returned by `CO_BEGIN`.
+The coroutine struct is still generated, however, and will exist as an endpoint to call coroutine methods. All coroutine methods are still accessible by directly referencing the coroutine struct returned by `CO_BEGIN`.
 
 `CO_SCOPE` applies to the next coroutine definition, and the next definition only. When `CO_END` is called, `CO_SCOPE` will be reset to the default behaviour (scoping to the root coroutine struct). In this regard, `CO_SCOPE` is similar to `CO_PARAMS`.
 
