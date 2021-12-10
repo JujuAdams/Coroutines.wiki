@@ -5,6 +5,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`THEN`](Coroutine-Syntax#then)
   - [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
   - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
+  - [`CO_SCOPE`](Coroutine-Syntax#co_scope)
 - Returning Values
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
@@ -121,6 +122,38 @@ CO_END
 `CO_ON_COMPLETE` adds additional, final code to be executed by the coroutine when it [completes](Coroutine-Methods#getcomplete). `CO_ON_COMPLETE` will also be executed when the [`.Restart()`](Coroutine-Methods) method is called.
 
 **Please note that the contents of `CO_ON_COMPLETE` code must be simple GML.** This means you cannot use coroutine commands within the code block.
+
+&nbsp;
+
+### `CO_SCOPE = <struct/instance>`
+
+**This is an advanced feature provided for convenience and should not be used without due care and attention.**
+
+```GML
+////Create Event of an object
+
+//Set the scope of the next coroutine to ourselves
+//(CO_SCOPE is reset by CO_END)
+CO_SCOPE = self;
+
+//Start 
+CO_BEGIN
+    WHILE true THEN //Repeat forever!
+        //Randomize your position and angle
+        image_angle = random(360);
+        x = xprevious + random_range(-5, 5);
+        y = yprevious + random_Range(-5, 5);
+        
+        //Wait 120ms before doing this again
+        DELAY 120 THEN
+    END
+CO_END
+
+////Draw Event
+draw_self();
+```
+
+It is useful, from time to time, to have a coroutine interact directly with an instance's (or struct's) state directly. `CO_PARAMS` and `.GetCreator()` are provided to help smooth interaction between a coroutine and other data containters in your game, but calling code in a specific scope can be advantageous.
 
 &nbsp;
 
