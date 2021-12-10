@@ -132,14 +132,13 @@ CO_END
 ```GML
 ////Create Event of an object
 
-//Set the scope of the next coroutine to ourselves
-//(CO_SCOPE is reset by CO_END)
+//Set the scope of the next coroutine to ourselves (CO_SCOPE is reset by CO_END)
 CO_SCOPE = self;
 
 //Start 
 CO_BEGIN
     WHILE true THEN //Repeat forever!
-        //Randomize your position and angle
+        //Randomize our position and angle
         image_angle = random(360);
         x = xprevious + random_range(-5, 5);
         y = yprevious + random_Range(-5, 5);
