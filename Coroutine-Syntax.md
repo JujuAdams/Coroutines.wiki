@@ -5,7 +5,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`THEN`](Coroutine-Syntax#then)
   - [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
   - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
-  - [`CO_SCOPE`](Coroutine-Syntax#co_scope--structinstance)
+  - [`CO_SCOPE = <scope>`](Coroutine-Syntax#co_scope--structinstance)
 - Returning Values
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
