@@ -509,7 +509,7 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `AWAIT_ASYNC_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered. Once the async event is surfaced by GameMaker's runtime, the async code in the `AWAIT_ASYNC_* ... THEN` block is executed and the coroutine immediately executes further code.
+`AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `AWAIT_ASYNC_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered. Once an async event of the correct type is surfaced by GameMaker's runtime, the async code in the `AWAIT_ASYNC_* ... THEN` block is executed. If the code block calls `ASYNC_COMPLETE` then the coroutine immediately executes further code, otherwise `AWAIT_ASYNC_*` continues to listen for new events.
 
 The standard GML function located between `AWAIT_ASYNC_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
     
