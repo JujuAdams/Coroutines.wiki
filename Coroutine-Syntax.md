@@ -10,6 +10,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
   - [`RETURN <expression>`](Coroutine-Syntax#return-expression)
+  - [`RESTART`](Coroutine-Syntax#restart)
 - Loops
   - [`END`](Coroutine-Syntax#end)
   - [`REPEAT <expression> THEN <function> END`](Coroutine-Syntax#repeat-expression-then-function-end)
@@ -234,6 +235,22 @@ CO_END
 `RETURN` instructs the coroutine to immediately [complete](Coroutine-Methods#getcomplete) execution and return the given value. Unlike `YIELD` or `PAUSE`, the coroutine's execution is stopped entirely (though the coroutine may be restarted with the [`.Restart()`](Coroutines-Method) method). The value emitted by `RETURN` can be read from the coroutine using the [`.Get()`](Coroutine-Methods) method. If no value is specified after `RETURN` then `undefined` will be returned by `.Get()`.
 
 **Please note that a `RETURN` command does not need to be followed by a `THEN` command.** Anything written after the `RETURN` command will, of course, never be executed, much like GML's native `return` command.
+
+&nbsp;
+
+### `RESTART`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    CreateSmokeParticle(oChimney.x, oChimney.y);
+	DELAY random_range(300, 350) THEN
+	RESTART
+CO_END
+```
+
+`RESTART` instructs the coroutine to yield and then, on the next coroutine frame, [restart](Coroutine-Methods#restart) execution. A coroutine that has been restarted will return `undefined` if the `.Get()` method is called on the coroutine struct.
+
+**Please note that a `RESTART` command does not need to be followed by a `THEN` command.** Anything written after the `RESTART` command will never be executed, much like GML's native `return` command.
 
 &nbsp;
 
