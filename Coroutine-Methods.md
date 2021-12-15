@@ -40,6 +40,8 @@ If no value has been returned from the coroutine then this method returns `undef
 
 Pauses execution of the coroutine, allowing it to be resumed at some later point. Coroutines that are waiting for an async event via the `ASYNC_AWAIT_*` commands will be paused after the `ASYNC_AWAIT_*` code has completed, this is so that async events cannot be accidentally missed. If the coroutine is already paused or has already completed then this method does nothing.
 
+This method **cannot** be called from within the coroutine; instead please use the [`PAUSE`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#pause-expression-then) command.
+
 **Please note that this method should not be used to pause a coroutine from within its own code.** Instead, use the [`PAUSE...THEN`](Coroutine-Syntax) command.
 
 &nbsp;
@@ -84,6 +86,8 @@ In any case, the [`CO_ON_COMPLETE`](CO_ON_COMPLETE) completion code is executed.
 
 Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine-Syntax) completion code will be executed accordingly. `.Cancel()` resets the returned value for the coroutine to `undefined`.
 
+This method **cannot** be called from within the coroutine; instead please use the [`RETURN`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#return-expression) command.
+
 &nbsp;
 
 ## `.Restart()`
@@ -94,7 +98,9 @@ Immediately halts the coroutine, completing it; the [`CO_ON_COMPLETE`](Coroutine
 |----|--------|-------|
 |None|        |       |
 
-Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). This method can be called from within the coroutine to create infinitely looping code, which is useful for AI or procedural generation.
+Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). `.Restart()` sets the returned value for the coroutine to `undefined`.
+
+This method **cannot** be called from within the coroutine; instead please use the [`RESTART`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#restart) command.
 
 **Please note that this method does not reset variables set in the coroutine.**
 
