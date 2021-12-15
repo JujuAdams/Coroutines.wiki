@@ -6,6 +6,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
   - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
   - [`CO_SCOPE = <scope>`](Coroutine-Syntax#co_scope--structinstance)
+  - [`CO_LOCAL`](Coroutine-Syntax#co_local)
 - Returning Values
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
@@ -159,6 +160,31 @@ The coroutine struct is still generated, however, and will exist as an endpoint 
 `CO_SCOPE` applies to the next coroutine definition, and the next definition only. When `CO_END` is called, `CO_SCOPE` will be reset to the default behaviour (scoping to the root coroutine struct). In this regard, `CO_SCOPE` is similar to `CO_PARAMS`.
 
 **Please note** that by using `CO_SCOPE` it is very easy to create race conditions where two coroutines fight to set the same value for an instance. This can lead to unpleasant and tricky bugs to fix. **You use this feature at your own risk.**
+
+&nbsp;
+
+### `CO_LOCAL.<variable>`
+
+```GML
+CO_PARAMS.cells_to_travel = 10;
+CO_SCOPE = self;
+CO_BEGIN
+    CO_LOCAL.i = 0; //Use a coroutine variable to count how many times we've moved
+    WHILE CO_LOCAL.i < CO_LOCAL.cells_to_travel THEN
+	    
+        //Move down the grid, 32px at a time
+        y += 32; 
+        
+		//Change our sprite
+        sprite_index = sprMoveDown;
+        
+		//Wait 90ms before doing this again
+        DELAY 90 THEN
+    END
+CO_END
+```
+
+`CO_LOCAL` contains a reference to the coroutine that is currently being processed. By default, `CO_LOCAL` will be the `self` scope inside coroutine code blocks. This changes if you're using `CO_SCOPE` (see above) because the coroutine code blocks are now running in the scope of some other instance/struct. In order to be able to reference sandboxed variables held by the coroutine root struct, `CO_LOCAL` is required.
 
 &nbsp;
 
