@@ -248,7 +248,9 @@ coroutineRootStruct = CO_BEGIN
 CO_END
 ```
 
-`RESTART` instructs the coroutine to yield and then, on the next coroutine frame, [restart](Coroutine-Methods#restart) execution. A coroutine that has been restarted will return `undefined` if the `.Get()` method is called on the coroutine struct.
+`RESTART` instructs the coroutine to yield and then, on the next coroutine frame, [restart](Coroutine-Methods#restart) execution. A coroutine that has been restarted will return `undefined` if the `.Get()` method is called on the coroutine struct. By placing `RESTART` at the end of a coroutine you can get a coroutine to loop endlessly until otherwise [cancelled](Coroutine-Methods#cancel).
+
+**Please note that `CO_ON_COMPLETE` will not be executed** when using the `RESTART` command (or using [`.Restart()`](Coroutine-Methods#restart) for that matter).
 
 **Please note that a `RESTART` command does not need to be followed by a `THEN` command.** Anything written after the `RESTART` command will never be executed, much like GML's native `return` command.
 
