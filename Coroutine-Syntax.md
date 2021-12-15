@@ -98,9 +98,9 @@ This method **cannot** be called from within the coroutine; instead please use t
 |----|--------|-------|
 |None|        |       |
 
-Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. `.Restart()` resets the returned value for the coroutine to `undefined`.
+Immediately halts execution of the coroutine and restarts code execution from the beginning of the coroutine's code. This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). `.Restart()` resets the returned value for the coroutine to `undefined`.
 
-This will also call [`CO_ON_COMPLETE`](Coroutine-Syntax). This method **cannot** be called from within the coroutine; instead please use the [`RESTART`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#restart) command.
+This method **cannot** be called from within the coroutine; instead please use the [`RESTART`](https://github.com/JujuAdams/Coroutines/wiki/Coroutine-Syntax#restart) command.
 
 **Please note that this method does not reset variables set in the coroutine.**
 
