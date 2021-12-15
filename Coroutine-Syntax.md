@@ -6,7 +6,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`CO_PARAMS.<variable>`](Coroutine-Syntax#co_paramsvariable)
   - [`CO_ON_COMPLETE`](Coroutine-Syntax#co_on_complete)
   - [`CO_SCOPE = <scope>`](Coroutine-Syntax#co_scope--structinstance)
-  - [`CO_LOCAL.<variable>`](Coroutine-Syntax#co_localvariable)
+  - [`CO_LOCAL`](Coroutine-Syntax#co_local)
 - Returning Values
   - [`YIELD <expression> THEN`](Coroutine-Syntax#yield-expression-then)
   - [`PAUSE <expression> THEN`](Coroutine-Syntax#pause-expression-then)
@@ -175,10 +175,10 @@ CO_BEGIN
         //Move down the grid, 32px at a time
         y += 32; 
         
-		//Change our sprite
+        //Change our sprite
         sprite_index = sprMoveDown;
         
-		//Wait 90ms before doing this again
+        //Wait 90ms before doing this again
         DELAY 90 THEN
     END
 CO_END
