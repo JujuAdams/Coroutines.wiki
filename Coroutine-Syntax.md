@@ -243,8 +243,8 @@ CO_END
 ```GML
 coroutineRootStruct = CO_BEGIN
     CreateSmokeParticle(oChimney.x, oChimney.y);
-	DELAY random_range(300, 350) THEN
-	RESTART
+    DELAY random_range(300, 350) THEN
+    RESTART
 CO_END
 ```
 
