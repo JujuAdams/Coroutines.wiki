@@ -23,6 +23,7 @@ The following are valid command macros used to define coroutines. Please remembe
   - [`IF`, `ELSE`, `ELSE_IF`, and `END_IF`](Coroutine-Syntax#if-condition-then-function-end_if-and-else-and-else_if)
 - Helpers
   - [`AWAIT <condition> THEN`](Coroutine-Syntax#await-condition-then)
+  - [`AWAIT_BROADCAST <name> THEN`](Coroutine-Syntax#await_broadcast-name-then)
   - [`AWAIT_FIRST <coroutine> ... END`](Coroutine-Syntax#await_first-coroutine--end)
   - [`AWAIT_ALL <coroutine> ... END`](Coroutine-Syntax#await_all-coroutine--end)
   - [`DELAY <expression> THEN`](Coroutine-Syntax#delay-expression-then)
@@ -443,6 +444,33 @@ Analogous to GameMaker's own `if` and `else` commands. An IF must be matched by 
 
 ## Helpers
 
+### `DELAY <expression> THEN`
+
+```GML
+coroutineRootStruct = CO_BEGIN
+    WHILE instance_exists(oRainbow) THEN
+        oRainbow.image_blend = c_red;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_orange;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_yellow;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_lime;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_aqua;
+        DELAY 500 THEN
+        oRainbow.image_blend = c_purple;
+        DELAY 500 THEN
+    END
+CO_END
+```
+
+`DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
+
+**Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+
+&nbsp;
+
 ### `AWAIT <condition> THEN`
 
 ```GML
@@ -526,30 +554,37 @@ Each child coroutine exists in its own scope such that variables inside each chi
 
 &nbsp;
 
-### `DELAY <expression> THEN`
+### `AWAIT_BROADCAST <name> THEN`
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-    WHILE instance_exists(oRainbow) THEN
-        oRainbow.image_blend = c_red;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_orange;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_yellow;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_lime;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_aqua;
-        DELAY 500 THEN
-        oRainbow.image_blend = c_purple;
-        DELAY 500 THEN
-    END
+	//Rotate the door 30 degrees so it's ajar
+	WHILE image_angle < 30 THEN
+		image_angle += 5
+		YIELD
+	END
+	
+	//Wait for the player to push right...
+    AWAIT_BROADCAST "push right" THEN
+	
+	//...then open the door all the way!
+	WHILE image_angle <= 90 THEN
+		image_angle = min(90, image_angle + 5);
+		YIELD
+	END
 CO_END
+
+///Elsewhere in the player object...
+if (keyboard_check(vk_right))
+{
+    CoroutineBroadcast("push right");
+    hspeed = 2;
+}
 ```
 
-`DELAY` is a convenience behaviour that will pause a coroutine for an amount of real world time. The duration of the delay is measured in milliseconds; a second is 1000 milliseconds, and at 60FPS a single frame is (approximately) 16.66ms.
+`AWAIT_BROADCAST` is a useful command that allows for indirect, if basic, control over coroutines. When a coroutine encounters an `AWAIT_BROADCAST` command, the coroutine will pause at that command. In order for the coroutine to proceed, `CoroutineBroadcast()` must be called using the same name as is given in `AWAIT_BROADCAST` command. The coroutine will then continue execution the next time `CoroutineEventHook()` is called in a Step event (usually on the next frame).
 
-**Please note** that whilst a coroutine is waiting at a `DELAY` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
+**Please note** that whilst a coroutine is waiting at an `AWAIT_BROADCAST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
 
 &nbsp;
 
