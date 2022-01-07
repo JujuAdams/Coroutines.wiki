@@ -558,20 +558,20 @@ Each child coroutine exists in its own scope such that variables inside each chi
 
 ```GML
 coroutineRootStruct = CO_BEGIN
-	//Rotate the door 30 degrees so it's ajar
-	WHILE image_angle < 30 THEN
-		image_angle += 5
-		YIELD
-	END
-	
-	//Wait for the player to push right...
+    //Rotate the door 30 degrees so it's ajar
+    WHILE image_angle < 30 THEN
+        image_angle += 5
+        YIELD
+    END
+    
+    //Wait for the player to push right...
     AWAIT_BROADCAST "push right" THEN
-	
-	//...then open the door all the way!
-	WHILE image_angle <= 90 THEN
-		image_angle = min(90, image_angle + 5);
-		YIELD
-	END
+    
+    //...then open the door all the way!
+    WHILE image_angle <= 90 THEN
+        image_angle = min(90, image_angle + 5);
+        YIELD
+    END
 CO_END
 
 ///Elsewhere in the player object...
