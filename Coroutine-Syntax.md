@@ -582,7 +582,7 @@ if (keyboard_check(vk_right))
 }
 ```
 
-`AWAIT_BROADCAST` is a useful command that allows for indirect, if basic, control over coroutines. When a coroutine encounters an `AWAIT_BROADCAST` command, the coroutine will pause at that command. In order for the coroutine to proceed, `CoroutineBroadcast()` must be called using the same name as is given in `AWAIT_BROADCAST` command. The coroutine will then continue execution the next time `CoroutineEventHook()` is called in a Step event (usually on the next frame).
+`AWAIT_BROADCAST` is a useful command that allows for indirect, if basic, control over coroutines. When a coroutine encounters an `AWAIT_BROADCAST` command, the coroutine will pause at that command. In order for the coroutine to proceed, `CoroutineBroadcast()` must be called using the same name as is given in `AWAIT_BROADCAST` command. The coroutine will then continue execution the next time `CoroutineEventHook()` is called in a Step event (usually on the next frame). If multiple coroutines are awaiting a broadcast with the same name, only one call to `CoroutineBroadcast()` is necessary to resume all those coroutines.
 
 **Please note** that whilst a coroutine is waiting at an `AWAIT_BROADCAST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
 
