@@ -586,6 +586,8 @@ if (keyboard_check(vk_right))
 
 **Please note** that whilst a coroutine is waiting at an `AWAIT_BROADCAST` command, the [`.GetPaused()`](Coroutine-Methods#getpaused) method will **not** return `true`.
 
+`AWAIT_BROADCAST` will, by default, only respond to native Coroutines broadcasts. To listen for GameMaker broadcasts from sprites and sequences then please use `AWAIT_ASYNC_BROADCAST`.
+
 &nbsp;
 
 &nbsp;
@@ -628,11 +630,13 @@ CO_END
 
 `AWAIT_ASYNC_*` commands (for the full list, see below) allows a coroutine to interact with GameMaker's native async event system. When the coroutine encounters an `AWAIT_ASYNC_*` command, the coroutine will pause at that line of code and wait until the relevant async event is triggered. Once an async event of the correct type is surfaced by GameMaker's runtime, the async code in the `AWAIT_ASYNC_* ... THEN` block is executed. If the code block calls `ASYNC_COMPLETE` then the coroutine immediately executes further code, otherwise `AWAIT_ASYNC_*` continues to listen for new events.
 
-The standard GML function located between `AWAIT_ASYNC_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` data you have received matches the async event you're expecting.** 
+The standard GML function located between `AWAIT_ASYNC_*` and `THEN` is executed every time that async event is triggered, regardless of whether that async event is relevant for the coroutine. This is unfortunate, but it's also the way GameMaker is designed. **You should always check if the `async_load` or `event_data` ds_map you have received matches the async event you're expecting.** 
 
-The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine macros (with the exception of `ASYNC_COMPLETE`). This is because `async_load` will often contain volatile data will not persistent beyond the end of the async event. If you'd like to perform extensive operations on data that's returned by an async event, you should make a copy of it and then process that data outside of the `AWAIT_ASYNC_*` code block.
+The code that follows the `AWAIT_ASYNC_*` command cannot contain any coroutine macros (with the exception of `ASYNC_COMPLETE`). This is because `async_load` and `event_data` may contain volatile data will not persistent beyond the end of the async event. If you'd like to perform extensive operations on data that's returned by an async event, you should make a copy of it and then process that data outside of the `AWAIT_ASYNC_*` code block.
 
-`AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `ASYNC_TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` is negative.
+`AWAIT_ASYNC_*` code may be executed when an operation has timed out. By default, no timeout duration is set and operations may hang forever. You can customize the timeout duration using the `ASYNC_TIMEOUT` macro (see below). When an async operation times out, async_load is a negative number. You should always write code to check if an async operation has timed out i.e. you should always handle the cases where `async_load` or `event_data` is negative.
+
+Please note that `AWAIT_ASYNC_BROADCAST` will pick up specifically GameMaker sprite and sequence broadcasts; it will not pick up broadcasts native to the Coroutines library (use `AWAIT_BROADCAST` instead for that). Additionally, inside a `AWAIT_ASYNC_BROADCAST` code block you should be checking against `event_data` instead of `async_load`.
 
 The following async await commands are supported:
 - `AWAIT_ASYNC_HTTP`
@@ -642,6 +646,7 @@ The following async await commands are supported:
 - `AWAIT_ASYNC_DIALOG`
 - `AWAIT_ASYNC_SYSTEM`
 - `AWAIT_ASYNC_STEAM`
+- `AWAIT_ASYNC_BROADCAST`
 
 These are the most common async events that get used in GameMaker. If you'd like additional async events to be added then please [let me know](https://github.com/JujuAdams/Coroutines/issues) and they'll go into an official release.
 
