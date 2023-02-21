@@ -100,9 +100,9 @@ function ShowPopUpMessageTwice(_message)
     CO_PARAMS.message = _message;
     
     return CO_BEGIN
-        show_message(_message);
+        show_message(message);
         DELAY 1000 THEN
-        show_message(_message);
+        show_message(message);
     CO_END
 }
 ```
